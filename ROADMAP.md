@@ -19,10 +19,10 @@ The goal is to let the user organize font sizes into named **categories** — ea
 
 | Category | Purpose | Example entries |
 |----------|---------|-----------------|
-| **Headings** | Display and heading sizes — typically tighter line-heights | xlarge, large, medium, small, xsmall |
-| **Text** | Body copy and UI text — typically looser line-heights | large, medium, small, xsmall |
+| **Headings** | Display and heading sizes — tighter line-heights | xlarge, large, medium, small, xsmall |
+| **Body** | Body copy and UI text — looser line-heights | large, medium, small, xsmall |
 
-The user can rename, reorder, or delete either default category, and add as many custom categories as needed (e.g., Captions, Display, UI Labels).
+The user can rename, reorder, or delete either default category, and add as many custom categories as needed. Likely additions include **Image Captions** (small, tight sizes for photo and figure captions) and **Display** (oversized hero or pull-quote sizes beyond normal heading scale).
 
 #### UX concept
 
