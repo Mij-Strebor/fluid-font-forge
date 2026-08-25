@@ -15,12 +15,12 @@
 
 - **Plugin name:** Fluid Font Forge
 - **Acronym / folder:** `fff` → `E:\projects\plugins\fff`
-- **Version:** v5.3.0
+- **Version:** v5.4.0
 - **GitHub:** https://github.com/Mij-Strebor/fluid-font-forge
 - **Text domain:** `fluid-font-forge`
 - **Admin page slug:** `fluid-font-forge`
 - **Required capability:** `manage_options`
-- **Namespace:** `JimRWeb\FluidFontForge` (legacy — do not rename without a migration plan)
+- **Namespace:** none — main class is bare, un-namespaced `FluidFontForge` (`includes/class-fluid-font-forge.php`). Predates the `JimRForge\PluginName` convention; match this existing style, don't retrofit a namespace.
 - **Branding:** Always "Jim R Forge" — never "JimRWeb" or "JimRForge"
 - **Author URI:** https://jimrforge.com
 

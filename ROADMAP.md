@@ -62,6 +62,15 @@ Export/import (JSON) and the autosave system will need to handle the new structu
 
 ---
 
+### 2. Atomic Framework Forge (AFF) Compatible Output
+
+**Status:** Idea — not yet scoped  
+**Complexity:** Unknown
+
+Make FFF's generated CSS output (font size classes/variables) directly consumable by Atomic Framework Forge, so the two Jim R Forge plugins interoperate instead of producing independent, disconnected token sets. Needs a scoping pass to define what "compatible" actually means in practice — matching AFF's naming/token conventions, matching its data structure for import, or something else — before this becomes a real spec.
+
+---
+
 ## Completed
 
 | Version | Feature |
