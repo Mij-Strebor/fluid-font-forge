@@ -98,7 +98,7 @@ Only JSON files exported from this plugin are accepted (they carry an internal f
 
 ## Get Help
 
-- **[Full User Manual](USER-MANUAL.md)** — every panel and setting explained
+- **[Full User Manual](user-manual.md)** — every panel and setting explained
 - **[Report Issues](https://wordpress.org/support/plugin/fluid-font-forge/)** — found a bug?
 - **[Jim R Forge GitHub](https://github.com/Mij-Strebor/jim-r-forge)** — the wider plugin ecosystem
 

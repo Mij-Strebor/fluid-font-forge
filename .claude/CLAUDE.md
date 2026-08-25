@@ -26,6 +26,40 @@
 
 ---
 
+## File Structure
+
+```
+fluid-font-forge/
+├── fluid-font-forge.php             # Main plugin file, headers, bootstrap
+├── uninstall.php                    # Cleanup on plugin deletion
+├── includes/                        # Core PHP classes
+│   ├── class-fluid-font-forge.php   # Main plugin class (bare, un-namespaced)
+│   ├── class-fff-data-foundation.php, class-default-data-factory.php
+│   └── class-fff-import-export.php, fff-import-export-init.php
+├── templates/admin/                 # Admin page panel templates
+│   ├── main-interface.php, header-controls.php, loading-screen.php
+│   ├── data-table-panel.php, settings-panel.php, preview-section.php
+│   ├── sample-panel.php, sample-space-panel.php
+│   ├── generated-css-panel.php, selected-css-panel.php
+│   ├── about-panel.php, how-to-use-panel.php, community-panel.php, support-panel.php
+├── assets/
+│   ├── css/     # admin-styles.css, panel-layout.css, forge-header.css, typography-enhancements.css
+│   ├── js/      # admin-script.js, css-generator.js, drag-drop-controller.js,
+│   │             settings-validation.js, sample-panel.js, unified-size-access.js, utilities.js
+│   ├── fonts/   # Inter WOFF2 files (4 weights)
+│   └── images/  # forge-banner.png
+├── docs/                            # Public docs — GitHub Pages source (aligned with AFF/FSF 2026-08-25)
+│   ├── index.md, quick-start.md, user-manual.md (+ matching PDFs)
+│   └── images/                      # banner and other public images
+├── dev-docs/                        # Internal only — excluded from distribution
+│   └── ROADMAP.md
+├── .wordpress-org/                  # WordPress.org listing assets (banners, icons, screenshots) — not in the plugin ZIP
+├── composer.json, .phpcs.xml        # PHPCS + WordPress Coding Standards (added 2026-08-25, matching AFF/FSF)
+└── .gitignore, .distignore, LICENSE, RECOVERY-LOG.md   # Added/aligned 2026-08-25
+```
+
+---
+
 ## What FFF Does
 
 FFF is a WordPress admin tool that generates CSS `clamp()` values for fluid (responsive) typography. It provides:
@@ -78,7 +112,7 @@ git clone https://github.com/Mij-Strebor/fluid-font-forge fff
 
 ## JimRForge UI Standards — FFF Implementation
 
-FSF v1.2.4 is the canonical UI prototype. Match it exactly for all visual work.
+FSF v1.3.0 is the canonical UI prototype. Match it exactly for all visual work.
 Full reference: `E:\projects\JIMRFORGE-UI-STANDARDS.md`
 
 ### Brand

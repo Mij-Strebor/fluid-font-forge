@@ -260,7 +260,7 @@ Either click **Save**, or enable **Autosave** in the Header Controls row.
 
 ## Get Help
 
-- **[Quick Start Guide](QUICK-START.md)** — the fastest path to your first scale
+- **[Quick Start Guide](quick-start.md)** — the fastest path to your first scale
 - **[Support Forum](https://wordpress.org/support/plugin/fluid-font-forge/)** — report a bug or ask a question
 - **[Leave a Review](https://wordpress.org/support/plugin/fluid-font-forge/reviews/#new-post)**
 - **[Jim R Forge GitHub](https://github.com/Mij-Strebor/jim-r-forge)** — the wider plugin ecosystem

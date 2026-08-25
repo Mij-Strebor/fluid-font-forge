@@ -1,6 +1,6 @@
 # Fluid Font Forge
 
-![Fluid Font Forge banner](docs/screenshots/banner.png)
+![Fluid Font Forge banner](docs/images/banner.png)
 
 **Professional responsive design tools for WordPress developers**
 
@@ -175,7 +175,7 @@ This project is licensed under GPL v2 or later. See the [LICENSE](LICENSE) file 
 
 ## Documentation
 
-- 📘 **[User Manual](USER-MANUAL.md)** - Comprehensive guide with real-world use cases- 
+- 📘 **[User Manual](docs/user-manual.md)** - Comprehensive guide with real-world use cases- 
 - 📖 **[Quick Start Guide](docs/quick-start.md)** - Get started in 5 minutes 
 - 💬 **[GitHub Discussions](https://github.com/Mij-Strebor/fluid-font-forge/discussions)** - Ask questions
 
@@ -185,7 +185,7 @@ This project is licensed under GPL v2 or later. See the [LICENSE](LICENSE) file 
 
 - **Issues**: [GitHub Issues](https://github.com/Mij-Strebor/fluid-font-forge/issues)
 - **Documentation**: [GitHub Wiki](https://github.com/Mij-Strebor/fluid-font-forge/wiki) 
-- **Documentation**: [User Manual](USER-MANUAL.md)
+- **Documentation**: [User Manual](docs/user-manual.md)
 - **Email**: jim@jimrforge.com
 
 ---
