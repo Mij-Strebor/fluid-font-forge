@@ -20,7 +20,7 @@
 - **Text domain:** `fluid-font-forge`
 - **Admin page slug:** `fluid-font-forge`
 - **Required capability:** `manage_options`
-- **Namespace:** none — main class is bare, un-namespaced `FluidFontForge` (`includes/class-fluid-font-forge.php`). Predates the `JimRForge\PluginName` convention; match this existing style, don't retrofit a namespace.
+- **Namespace:** `JimRForge\FluidFontForge` (`includes/class-fluid-font-forge.php`) — already matches the standard `JimRForge\PluginName` convention. (Corrected 2026-08-25: a prior session's note claimed this class was bare/un-namespaced; verified against the actual code and that was wrong.)
 - **Branding:** Always "Jim R Forge" — never "JimRWeb" or "JimRForge"
 - **Author URI:** https://jimrforge.com
 
