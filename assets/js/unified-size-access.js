@@ -32,7 +32,7 @@ class FontForgeDataAccessor {
     this.dataSource = window.fluidfontforgeAjax?.data || {};
 
     // Listen for tab changes to clear relevant cache
-    window.addEventListener("fontClamp_tabChanged", (e) => {
+    window.addEventListener("fluidFontForge:tab:changed", (e) => {
       this.activeTab = e.detail.activeTab;
       this.clearCache();
     });
@@ -134,7 +134,7 @@ class FontForgeDataAccessor {
     // Priority order: stored activeTab, core interface, settings, default
     return (
       this.activeTab ||
-      window.fontClampCore?.activeTab ||
+      window.fluidFontForgeCore?.activeTab ||
       this.dataSource?.settings?.activeTab ||
       "class"
     );
@@ -257,39 +257,6 @@ class FontForgeDataAccessor {
     return size[propertyName] || "";
   }
 
-  /**
-   * Check if any tab has data
-   *
-   * @returns {boolean} True if any tab has size data
-   */
-  hasAnyData() {
-    const tabTypes = this.getValidTabTypes();
-    return tabTypes.some(
-      (tabType) => this.getSizes(tabType, { useDefaults: false }).length > 0
-    );
-  }
-
-  /**
-   * Get summary of all tab data
-   *
-   * @returns {object} Summary object with counts for each tab
-   */
-  getDataSummary() {
-    const summary = {};
-    const tabTypes = this.getValidTabTypes();
-
-    tabTypes.forEach((tabType) => {
-      const sizes = this.getSizes(tabType, { useDefaults: false });
-      summary[tabType] = {
-        count: sizes.length,
-        hasDefaults: sizes.length > 0 && !this.isExplicitlyCleared(tabType),
-        isEmpty: sizes.length === 0,
-      };
-    });
-
-    return summary;
-  }
-
   // ========================================================================
   // PRIVATE METHODS
   // ========================================================================
@@ -337,14 +304,14 @@ class FontForgeDataAccessor {
    * @param {array} sizes - New sizes array
    */
   updateCoreInterface(tabType, sizes) {
-    if (!window.fontClampCore) {
+    if (!window.fluidFontForgeCore) {
       return;
     }
 
     const dataKey = TabDataMap[tabType]?.dataKey;
     if (dataKey) {
       // Update core interface data
-      window.fontClampCore[dataKey] = [...sizes];
+      window.fluidFontForgeCore[dataKey] = [...sizes];
     }
   }
 
@@ -494,48 +461,7 @@ function initializeUnifiedSizeAccess() {
       return window.FontForgeData.getSizes(activeTab);
     };
   }
-
-  // Create simplified global function for common usage
-  window.getCurrentSizes = (tabType = null) => {
-    return window.FontForgeData.getSizes(tabType);
-  };
 }
-
-/**
- * Replacement methods for existing patterns throughout the codebase
- */
-const UnifiedSizeAccess = {
-  /**
-   * Get current sizes (replaces all getCurrentSizes() calls)
-   */
-  getCurrentSizes(tabType = null) {
-    return window.FontForgeData?.getSizes(tabType) || [];
-  },
-
-  /**
-   * Get size by ID (replaces manual array searching)
-   */
-  getSizeById(sizeId, tabType = null) {
-    return window.FontForgeData?.getSizeById(sizeId, tabType) || null;
-  },
-
-  /**
-   * Update size data (replaces direct array manipulation)
-   */
-  updateSizes(tabType, sizes) {
-    return window.FontForgeData?.setSizes(tabType, sizes) || false;
-  },
-
-  /**
-   * Get display name (replaces scattered naming logic)
-   */
-  getDisplayName(size, tabType = null) {
-    return window.FontForgeData?.getSizeDisplayName(size, tabType) || "";
-  },
-};
-
-// Make replacement utilities available globally
-window.UnifiedSizeAccess = UnifiedSizeAccess;
 
 // Initialize when DOM is ready
 if (document.readyState === "loading") {
