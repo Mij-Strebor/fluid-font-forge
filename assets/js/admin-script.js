@@ -8,9 +8,7 @@
  * @version 5.1.0
  * @since 1.0.0
  *
- * Dependencies:
- * - WordPress wp-util (jQuery, AJAX utilities)
- * - Tailwind CSS (loaded via CDN)
+ * Vanilla JS only — no jQuery, no external CDN dependencies.
  *
  * Features:
  * - Interactive font size calculator with mathematical scaling
@@ -35,10 +33,7 @@ const FLUID_FONT_FORGE_EVENTS = {
   TAB_CHANGED: "fluidFontForge:tab:changed",
   DATA_UPDATED: "fluidFontForge:data:updated",
   SETTINGS_CHANGED: "fluidFontForge:settings:changed",
-  CORE_READY: "fluidFontForge:core:ready",
   ADVANCED_READY: "fluidFontForge:advanced:ready",
-  SIZE_SELECTED: "fluidFontForge:size:selected",
-  CALCULATION_COMPLETE: "fluidFontForge:calculation:complete",
 };
 
 /* ==========================================================================
@@ -228,12 +223,12 @@ class FontClampEnhancedCoreInterface {
       contentPopulated: false,
     };
 
-    window.addEventListener("fluidFontForge:advanced:ready", () => {
+    window.addEventListener(FLUID_FONT_FORGE_EVENTS.ADVANCED_READY, () => {
       this.loadingSteps.advancedReady = true;
       this.checkAndRevealInterface();
     });
 
-    window.addEventListener("fluidFontForge:data:updated", () => {
+    window.addEventListener(FLUID_FONT_FORGE_EVENTS.DATA_UPDATED, () => {
       this.loadingSteps.contentPopulated = true;
       this.checkAndRevealInterface();
     });
@@ -824,7 +819,7 @@ class FontClampAdvanced {
       this.calculateSizes();
 
       window.dispatchEvent(
-        new CustomEvent("fluidFontForge:advanced:ready", {
+        new CustomEvent(FLUID_FONT_FORGE_EVENTS.ADVANCED_READY, {
           detail: {
             advancedFeatures: this,
             version: this.version,
@@ -979,7 +974,7 @@ class FontClampAdvanced {
       });
     }
 
-    window.addEventListener("fluidFontForge:tab:changed", (e) => {
+    window.addEventListener(FLUID_FONT_FORGE_EVENTS.TAB_CHANGED, (e) => {
       this.handleTabChange(e.detail);
     });
 
@@ -1150,9 +1145,9 @@ class FontClampAdvanced {
     this.updatePreviewFont();
     this.updatePreview();
 
-    window.dispatchEvent(new CustomEvent("fluidFontForge:data:updated"));
+    window.dispatchEvent(new CustomEvent(FLUID_FONT_FORGE_EVENTS.DATA_UPDATED));
     window.dispatchEvent(
-      new CustomEvent("fluidFontForge:advanced:ready", {
+      new CustomEvent(FLUID_FONT_FORGE_EVENTS.ADVANCED_READY, {
         detail: { advancedFeatures: this, version: this.version },
       })
     );
@@ -1894,9 +1889,9 @@ class FontClampAdvanced {
     )}</td>
     <td style="text-align: center; font-size: 16px;">${size.lineHeight}</td>
     <td style="text-align: center; padding: 2px;">
-      <button class="edit-btn" style="color: var(--clr-info); background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="Edit this font size" data-tooltip-position="top">✎</button>
-      <button class="skip-btn" style="color: ${size.skipped ? 'var(--clr-warning)' : 'var(--clr-success)'}; background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}" data-tooltip-position="top" data-skipped="${size.skipped ? 'true' : 'false'}">${size.skipped ? '☐' : '☑'}</button>
-      <button class="delete-btn" style="color: var(--clr-danger); background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px;" data-tooltip="Delete this font size" data-tooltip-position="top">🗑</button>
+      <button class="edit-btn" style="color: var(--clr-info); background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="Edit this font size" data-tooltip-position="top" aria-label="Edit this font size">✎</button>
+      <button class="skip-btn" style="color: ${size.skipped ? 'var(--clr-warning)' : 'var(--clr-success)'}; background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}" data-tooltip-position="top" data-skipped="${size.skipped ? 'true' : 'false'}" aria-label="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}">${size.skipped ? '☐' : '☑'}</button>
+      <button class="delete-btn" style="color: var(--clr-danger); background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px;" data-tooltip="Delete this font size" data-tooltip-position="top" aria-label="Delete this font size">🗑</button>
     </td>
   `;
 
