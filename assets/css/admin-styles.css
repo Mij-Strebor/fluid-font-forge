@@ -163,7 +163,7 @@
      */
     --clr-textPrimary: #6d4c2f;
     /* Main text color - warm brown for primary content */
-    --clr-txt: #6d4c2f;
+    --clr-txt: var(--clr-textPrimary);
     /* Alias for --clr-textPrimary; used in template inline styles */
     --clr-textLight: #faf9f6;
     /* Light text color - cream for text on dark backgrounds */
@@ -258,6 +258,8 @@
      */
     --clr-success: #10b981;
     /* Success state - green for positive actions */
+    --clr-successDark: #15803d;
+    /* Success dark variant for borders/hover states */
     --clr-danger: #dc2626;
     /* Danger state - red for errors and warnings */
     --clr-dangerDark: #b91c1c;
@@ -288,6 +290,21 @@
     --clr-gray-700: #334155;
     --clr-gray-800: #1e293b;
     --clr-gray-900: #0f172a;
+
+    /**
+     * Spacing Sample Colors
+     *
+     * DevTools-style box-model preview swatches (margin/padding/content/gap).
+     */
+    --clr-sample-margin-bg: #ffcdd2;
+    --clr-sample-margin-border: #f44336;
+    --clr-sample-padding-bg: #c8e6c9;
+    --clr-sample-padding-border: #4caf50;
+    --clr-sample-content-bg: #90caf9;
+    --clr-sample-content-border: #2196f3;
+    --clr-sample-content-text: #1565c0;
+    --clr-sample-gap-bg: #fafafa;
+    --clr-sample-gap-border: #9e9e9e;
 
     /**
      * Shadow System
@@ -1483,7 +1500,7 @@ select.fff-input {
 .autosave-status.saved {
     background: linear-gradient(135deg, var(--clr-success), var(--clr-successDark));
     color: var(--clr-white);
-    border-color: #15803d;
+    border-color: var(--clr-successDark);
 }
 
 .autosave-status.error {
@@ -1577,8 +1594,8 @@ select.fff-input {
     opacity: 0.6 !important;
     background: repeating-linear-gradient(
         45deg,
-        var(--clr-bg),
-        var(--clr-bg) 10px,
+        var(--clr-white),
+        var(--clr-white) 10px,
         rgba(60, 32, 23, 0.03) 10px,
         rgba(60, 32, 23, 0.03) 20px
     ) !important;
@@ -2100,17 +2117,17 @@ select.fff-input {
  * Styleguide 7.5.5
  */
 .fff-margin-sample {
-    background: #ffcdd2;
-    border: 2px dashed #f44336;
+    background: var(--clr-sample-margin-bg);
+    border: 2px dashed var(--clr-sample-margin-border);
     border-radius: var(--rad-standard);
     display: inline-block;
     transition: margin 0.2s ease;
 }
 
 .fff-margin-sample .fff-sample-inner {
-    background: #90caf9;
-    border: 2px solid #2196f3;
-    color: #1565c0;
+    background: var(--clr-sample-content-bg);
+    border: 2px solid var(--clr-sample-content-border);
+    color: var(--clr-sample-content-text);
     padding: 12px 16px;
     font-size: 12px;
     font-weight: 600;
@@ -2125,17 +2142,17 @@ select.fff-input {
  * Styleguide 7.5.6
  */
 .fff-padding-sample {
-    background: #c8e6c9;
-    border: 2px dashed #4caf50;
+    background: var(--clr-sample-padding-bg);
+    border: 2px dashed var(--clr-sample-padding-border);
     border-radius: var(--rad-standard);
     display: inline-block;
     transition: padding 0.2s ease;
 }
 
 .fff-padding-sample .fff-sample-inner {
-    background: #90caf9;
-    border: 2px solid #2196f3;
-    color: #1565c0;
+    background: var(--clr-sample-content-bg);
+    border: 2px solid var(--clr-sample-content-border);
+    color: var(--clr-sample-content-text);
     padding: 12px 16px;
     font-size: 12px;
     font-weight: 600;
@@ -2151,17 +2168,17 @@ select.fff-input {
  */
 .fff-gap-sample {
     display: flex;
-    border: 2px dashed #9e9e9e;
+    border: 2px dashed var(--clr-sample-gap-border);
     border-radius: var(--rad-standard);
     padding: 8px;
-    background: #fafafa;
+    background: var(--clr-sample-gap-bg);
     transition: gap 0.2s ease;
 }
 
 .fff-sample-item {
-    background: #90caf9;
-    border: 2px solid #2196f3;
-    color: #1565c0;
+    background: var(--clr-sample-content-bg);
+    border: 2px solid var(--clr-sample-content-border);
+    color: var(--clr-sample-content-text);
     padding: 12px 16px;
     font-size: 12px;
     font-weight: 600;
