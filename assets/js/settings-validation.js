@@ -2,7 +2,7 @@
  * Settings Validation for Fluid Font Forge v5.1.2
  *
  * Validates settings inputs and displays error modals when values are out of range.
- * Automatically corrects invalid values after 10 seconds.
+ * Automatically corrects invalid values after 3 seconds.
  *
  * @package FluidFontForge
  * @since 5.1.2

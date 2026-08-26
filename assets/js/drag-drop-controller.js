@@ -303,22 +303,6 @@ class DragDropController {
     }
   }
 
-  // ========================================================================
-  // CLEANUP
-  // ========================================================================
-
-  /**
-   * Destroy the drag-drop controller
-   *
-   * Cleanup method for removing references and resetting state.
-   * Call this if the controller needs to be removed from the page.
-   *
-   * @returns {void}
-   */
-  destroy() {
-    this.dragState = this.initDragState();
-    this.advanced = null;
-  }
 }
 
 // Make available globally for WordPress environment
