@@ -320,12 +320,7 @@ trait DataFoundationTrait
             }
         }
 
-        // Clear caches
-        wp_cache_delete(self::OPTION_SETTINGS, 'options');
-        wp_cache_delete(self::OPTION_CLASS_SIZES, 'options');
-        wp_cache_delete(self::OPTION_VARIABLE_SIZES, 'options');
-        wp_cache_delete(self::OPTION_TAG_SIZES, 'options');
-        wp_cache_delete(self::OPTION_TAILWIND_SIZES, 'options');
+        // update_option() above already invalidates its own object cache for each key.
 
         return true;
     }

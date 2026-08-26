@@ -59,14 +59,8 @@ class FFF_ImportExport
         // Handle export action
         add_action('admin_init', [$this, 'handle_export']);
 
-        // Handle import action (form POST fallback)
-        add_action('admin_init', [$this, 'handle_import']);
-
-        // Handle import via AJAX (used by JS fetch)
+        // Handle import via AJAX (used by JS fetch — the only import path the UI actually uses)
         add_action('wp_ajax_fff_import_settings', [$this, 'handle_import_ajax']);
-
-        // Display admin notices
-        add_action('admin_notices', [$this, 'display_import_notices']);
     }
 
     /**
@@ -129,133 +123,6 @@ class FFF_ImportExport
 
         // Output JSON
         echo wp_json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-        exit;
-    }
-
-    /**
-     * Handle settings import
-     *
-     * Processes uploaded JSON file and updates plugin settings.
-     *
-     * @since 5.3.0
-     */
-    public function handle_import()
-    {
-        // Check if import requested
-        if (!isset($_POST['fff_import_settings'])) {
-            return;
-        }
-
-        // Security checks
-        if (!isset($_POST['fff_import_nonce']) ||
-            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['fff_import_nonce'])), 'fff_import_settings')) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('Security check failed', 'fluid-font-forge')
-            ], 30);
-            return;
-        }
-
-        if (!current_user_can('manage_options')) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('Insufficient permissions', 'fluid-font-forge')
-            ], 30);
-            return;
-        }
-
-        // Validate upload
-        if (!isset($_FILES['fff_import_file']['error']) ||
-            (int) $_FILES['fff_import_file']['error'] !== UPLOAD_ERR_OK) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('File upload failed', 'fluid-font-forge')
-            ], 30);
-            return;
-        }
-
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        $file_tmp = $_FILES['fff_import_file']['tmp_name'] ?? '';
-
-        if (!is_uploaded_file($file_tmp)) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('File upload failed', 'fluid-font-forge')
-            ], 30);
-            return;
-        }
-
-        $file_name = isset($_FILES['fff_import_file']['name'])
-            ? sanitize_file_name(wp_unslash($_FILES['fff_import_file']['name']))
-            : '';
-
-        // Validate extension
-        $file_ext = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
-        if ($file_ext !== 'json') {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('File must be JSON format', 'fluid-font-forge')
-            ], 30);
-            return;
-        }
-
-        // Read and parse file
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-        $json_content = file_get_contents($file_tmp);
-        if ($json_content === false) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('Could not read file', 'fluid-font-forge')
-            ], 30);
-            return;
-        }
-
-        $settings = json_decode($json_content, true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => sprintf(
-                    /* translators: %s: JSON error message */
-                    __('Invalid JSON: %s', 'fluid-font-forge'),
-                    json_last_error_msg()
-                )
-            ], 30);
-            return;
-        }
-
-        // Validate settings
-        $validated = $this->plugin->validate_settings_import($settings);
-        if (is_wp_error($validated)) {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => $validated->get_error_message()
-            ], 30);
-            return;
-        }
-
-        // Apply settings
-        $applied = $this->plugin->apply_imported_settings($validated);
-
-        if ($applied) {
-            $result = [
-                'success' => true,
-                'message' => __('Settings imported successfully', 'fluid-font-forge')
-            ];
-
-            if (!empty($validated['validation_notes'])) {
-                $result['warnings'] = $validated['validation_notes'];
-            }
-
-            set_transient('fff_import_result', $result, 30);
-        } else {
-            set_transient('fff_import_result', [
-                'success' => false,
-                'message' => __('Failed to apply settings', 'fluid-font-forge')
-            ], 30);
-        }
-
-        // Redirect to prevent form resubmission
-        wp_safe_redirect(add_query_arg('fff_import', '1', wp_get_referer()));
         exit;
     }
 
@@ -333,41 +200,6 @@ class FFF_ImportExport
             $response['warnings'] = $validated['validation_notes'];
         }
         wp_send_json_success($response);
-    }
-
-    /**
-     * Display import result notices
-     *
-     * @since 5.3.0
-     */
-    public function display_import_notices()
-    {
-        // Only show on plugin page
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        if (!isset($_GET['page']) || sanitize_text_field(wp_unslash($_GET['page'])) !== 'fluid-font-forge') {
-            return;
-        }
-
-        $result = get_transient('fff_import_result');
-        if (!$result) {
-            return;
-        }
-
-        delete_transient('fff_import_result');
-
-        $class = $result['success'] ? 'notice-success' : 'notice-error';
-        ?>
-        <div class="notice <?php echo esc_attr($class); ?> is-dismissible">
-            <p><strong><?php echo esc_html($result['message']); ?></strong></p>
-            <?php if (!empty($result['warnings'])): ?>
-                <ul style="margin-left: 20px;">
-                    <?php foreach ($result['warnings'] as $warning): ?>
-                        <li><?php echo esc_html($warning); ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-        </div>
-        <?php
     }
 
     /**
