@@ -374,59 +374,62 @@ class FluidFontForge
     }
 
     /**
+     * Get sizes for a given type, with per-request caching.
+     *
+     * Single implementation backing all four get_font_clamp_*_sizes() methods below —
+     * they differed only in which option key/default property they read.
+     *
+     * @param string $type One of 'class', 'vars', 'tag', 'tailwind'.
+     * @return array Sizes for that type (saved value, or plugin defaults if unset).
+     */
+    private function get_sizes_by_type($type)
+    {
+        static $cached = [];
+
+        if (!isset($cached[$type])) {
+            $option_and_default = [
+                'class'    => [self::OPTION_CLASS_SIZES, $this->default_class_sizes],
+                'vars'     => [self::OPTION_VARIABLE_SIZES, $this->default_variable_sizes],
+                'tag'      => [self::OPTION_TAG_SIZES, $this->default_tag_sizes],
+                'tailwind' => [self::OPTION_TAILWIND_SIZES, $this->default_tailwind_sizes],
+            ][$type];
+
+            $cached[$type] = get_option($option_and_default[0], $option_and_default[1]);
+        }
+
+        return $cached[$type];
+    }
+
+    /**
      * Get font clamp class sizes with caching
-     * // Caches sizes after first retrieval to optimize performance
-     * // Uses default sizes if none are saved in options
      */
     public function get_font_clamp_class_sizes()
     {
-        static $cached_sizes = null;
-        if ($cached_sizes === null) {
-            $cached_sizes = get_option(self::OPTION_CLASS_SIZES, $this->default_class_sizes);
-        }
-        return $cached_sizes;
+        return $this->get_sizes_by_type('class');
     }
 
     /**
      * Get font clamp variable sizes with caching
-     * // Caches sizes after first retrieval to optimize performance
-     * // Uses default sizes if none are saved in options
      */
     public function get_font_clamp_variable_sizes()
     {
-        static $cached_sizes = null;
-        if ($cached_sizes === null) {
-            $cached_sizes = get_option(self::OPTION_VARIABLE_SIZES, $this->default_variable_sizes);
-        }
-        return $cached_sizes;
+        return $this->get_sizes_by_type('vars');
     }
 
     /**
      * Get font clamp tag sizes with caching
-     * // Caches sizes after first retrieval to optimize performance
-     * // Uses default sizes if none are saved in options
      */
     public function get_font_clamp_tag_sizes()
     {
-        static $cached_sizes = null;
-        if ($cached_sizes === null) {
-            $cached_sizes = get_option(self::OPTION_TAG_SIZES, $this->default_tag_sizes);
-        }
-        return $cached_sizes;
+        return $this->get_sizes_by_type('tag');
     }
 
     /**
      * Get font clamp Tailwind sizes with caching
-     * // Caches sizes after first retrieval to optimize performance
-     * // Uses default sizes if none are saved in options
      */
     public function get_font_clamp_tailwind_sizes()
     {
-        static $cached_sizes = null;
-        if ($cached_sizes === null) {
-            $cached_sizes = get_option(self::OPTION_TAILWIND_SIZES, $this->default_tailwind_sizes);
-        }
-        return $cached_sizes;
+        return $this->get_sizes_by_type('tailwind');
     }
 
     // ========================================================================
@@ -540,21 +543,35 @@ class FluidFontForge
     }
 
     // ========================================================================
-    // UNIFIED ASSET RENDERING
+    // AJAX HANDLERS
     // ========================================================================
 
     /**
-     * Check if we're on the plugin page
+     * Verify an incoming AJAX request: POST method, valid nonce, and capability.
+     * Sends a JSON error response and returns false if any check fails, so
+     * callers can simply `if (!$this->verify_ajax_request()) { return; }`.
+     *
+     * @return bool True if the request is verified; false if a JSON error was already sent.
      */
-    private function is_font_clamp_page()
+    private function verify_ajax_request()
     {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin page check, no form processing
-        return isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === self::PLUGIN_SLUG;
-    }
+        if (!isset($_SERVER['REQUEST_METHOD']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+            wp_send_json_error(['message' => 'Invalid request method']);
+            return false;
+        }
 
-    // ========================================================================
-    // AJAX HANDLERS
-    // ========================================================================
+        if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), self::NONCE_ACTION)) {
+            wp_send_json_error(['message' => 'Security check failed']);
+            return false;
+        }
+
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'Insufficient permissions']);
+            return false;
+        }
+
+        return true;
+    }
 
     /**
      * Save font sizes via AJAX
@@ -568,20 +585,7 @@ class FluidFontForge
     public function save_sizes()
     {
         try {
-            // Verify request method and nonce
-            if (!isset($_SERVER['REQUEST_METHOD']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
-                wp_send_json_error(['message' => 'Invalid request method']);
-                return;
-            }
-
-            // Verify nonce with more specific action
-            if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), self::NONCE_ACTION)) {
-                wp_die(esc_html__('Security verification failed. Please refresh the page and try again.', 'fluid-font-forge'));
-            }
-
-            // Verify user permissions
-            if (!current_user_can('manage_options')) {
-                wp_send_json_error(['message' => 'Insufficient permissions']);
+            if (!$this->verify_ajax_request()) {
                 return;
             }
 
@@ -623,20 +627,14 @@ class FluidFontForge
                     $result = update_option(self::OPTION_TAG_SIZES, $sizes);
                     break;
                 case 'tailwind':
-                    $result = update_option(FLUID_FONT_FORGE_OPTION_TAILWIND_SIZES, $sizes);
+                    $result = update_option(self::OPTION_TAILWIND_SIZES, $sizes);
                     break;
                 default:
                     wp_send_json_error(['message' => 'Invalid tab type']);
                     return;
             }
 
-            // Clear cached data and transients
-            wp_cache_delete(self::OPTION_CLASS_SIZES, 'options');
-            wp_cache_delete(self::OPTION_VARIABLE_SIZES, 'options');
-            wp_cache_delete(self::OPTION_TAG_SIZES, 'options');
-            wp_cache_delete(FLUID_FONT_FORGE_OPTION_TAILWIND_SIZES, 'options');
-
-            // Clear related transients
+            // Clear related transients (update_option() already invalidates its own object cache)
             delete_transient('fluid_font_forge_defaults_' . FLUID_FONT_FORGE_VERSION);
 
             wp_send_json_success([
@@ -646,7 +644,9 @@ class FluidFontForge
                 'activeTab' => $active_tab
             ]);
         } catch (Exception $e) {
-            wp_send_json_error(['message' => 'Save failed: ' . $e->getMessage()]);
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- logging genuinely unexpected errors, not routine debug output
+            error_log('FFF save_sizes error: ' . $e->getMessage());
+            wp_send_json_error(['message' => __('Save failed. Please try again.', 'fluid-font-forge')]);
         }
     }
 
@@ -662,19 +662,11 @@ class FluidFontForge
     public function save_settings()
     {
         try {
-            // Verify nonce using class constant
-            if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), self::NONCE_ACTION)) {
-                wp_send_json_error(['message' => 'Security check failed']);
+            if (!$this->verify_ajax_request()) {
                 return;
             }
 
-            // Verify user permissions
-            if (!current_user_can('manage_options')) {
-                wp_send_json_error(['message' => 'Insufficient permissions']);
-                return;
-            }
-
-            // Decode and validate settings data  
+            // Decode and validate settings data
             $settings_json = sanitize_textarea_field(wp_unslash($_POST['settings'] ?? ''));
 
             $settings = json_decode($settings_json, true);
@@ -725,17 +717,11 @@ class FluidFontForge
                 return;
             }
 
-            // Save settings
+            // Save settings (update_option() already invalidates its own object cache)
             $result1 = update_option(self::OPTION_SETTINGS, $settings);
             $result2 = update_option(self::OPTION_CLASS_SIZES, $sizes['classSizes'] ?? []);
             $result3 = update_option(self::OPTION_VARIABLE_SIZES, $sizes['variableSizes'] ?? []);
             $result4 = update_option(self::OPTION_TAG_SIZES, $sizes['tagSizes'] ?? []);
-
-            // Clear cached data
-            wp_cache_delete(self::OPTION_SETTINGS, 'options');
-            wp_cache_delete(self::OPTION_CLASS_SIZES, 'options');
-            wp_cache_delete(self::OPTION_VARIABLE_SIZES, 'options');
-            wp_cache_delete(self::OPTION_TAG_SIZES, 'options');
 
             wp_send_json_success([
                 'message' => 'All data saved to database successfully',
@@ -744,8 +730,10 @@ class FluidFontForge
                 'timestamp' => time()
             ]);
         } catch (Exception $e) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- logging genuinely unexpected errors, not routine debug output
+            error_log('FFF save_settings error: ' . $e->getMessage());
             wp_send_json_error([
-                'message' => 'Save failed: ' . $e->getMessage(),
+                'message' => __('Save failed. Please try again.', 'fluid-font-forge'),
                 'error_code' => 'SAVE_SETTINGS_FAILED',
                 'timestamp' => time()
             ]);
