@@ -514,9 +514,7 @@ class CSSGeneratorController {
       selectedCopyContainer.innerHTML = `
                 <button id="copy-selected-btn" class="fff-btn"
                         data-tooltip="${tooltipText}"
-                        aria-label="Copy selected CSS to clipboard"
-                        title="Copy CSS">
-                    <span class="dashicons dashicons-clipboard" style="margin-top: 3px;"></span>
+                        aria-label="Copy selected CSS to clipboard">
                     Copy
                 </button>
             `;
@@ -529,9 +527,7 @@ class CSSGeneratorController {
       generatedCopyContainer.innerHTML = `
                 <button id="copy-all-btn" class="fff-btn"
                         data-tooltip="${tooltipText}"
-                        aria-label="Copy all generated CSS to clipboard"
-                        title="Copy All CSS">
-                    <span class="dashicons dashicons-clipboard" style="margin-top: 3px;"></span>
+                        aria-label="Copy all generated CSS to clipboard">
                     Copy All
                 </button>
             `;
