@@ -23,7 +23,7 @@ $fluid_font_forge_expanded_class = $fluid_font_forge_is_expanded ? 'expanded' : 
 ?>
 <div class="fff-info-toggle-section" style="clear: both; margin: 20px 0;">
 
-    <button class="fff-info-toggle <?php echo esc_attr($fluid_font_forge_expanded_class); ?>" data-toggle-target="sample-text-content">
+    <button class="fff-info-toggle <?php echo esc_attr($fluid_font_forge_expanded_class); ?>" data-toggle-target="sample-text-content" data-tooltip="Expand/Collapse">
         <span style="color: var(--clr-textLight) !important;">Sample Text</span>
         <span class="fff-toggle-icon" style="color: var(--clr-textLight) !important;">▼</span>
     </button>
@@ -71,7 +71,7 @@ $fluid_font_forge_expanded_class = $fluid_font_forge_is_expanded ? 'expanded' : 
         <!-- Base Size Controls -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
             <!-- Titles Base Dropdown -->
-            <div>
+            <div data-tooltip="Choose which size from your data table previews as the title/heading in the preview above">
                 <label for="titles-base-value" style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; color: var(--clr-txt);">Titles base:</label>
                 <select id="titles-base-value" class="component-select" style="width: 100%; height: 40px;">
                     <option>Loading...</option>
@@ -79,7 +79,7 @@ $fluid_font_forge_expanded_class = $fluid_font_forge_is_expanded ? 'expanded' : 
             </div>
 
             <!-- Text Base Dropdown -->
-            <div>
+            <div data-tooltip="Choose which size from your data table previews as the body text in the preview above">
                 <label for="text-base-value" style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; color: var(--clr-txt);">Text base:</label>
                 <select id="text-base-value" class="component-select" style="width: 100%; height: 40px;">
                     <option>Loading...</option>

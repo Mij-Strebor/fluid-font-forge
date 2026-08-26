@@ -22,7 +22,7 @@ $fluid_font_forge_expanded_class = $fluid_font_forge_is_expanded ? 'expanded' : 
 ?>
 <div class="fff-info-toggle-section" style="clear: both; margin: 20px 0;">
 
-    <button class="fff-info-toggle <?php echo esc_attr($fluid_font_forge_expanded_class); ?>" data-toggle-target="font-preview-content">
+    <button class="fff-info-toggle <?php echo esc_attr($fluid_font_forge_expanded_class); ?>" data-toggle-target="font-preview-content" data-tooltip="Expand/Collapse">
         <span style="color: var(--clr-textLight) !important;">Font Scale</span>
         <span class="fff-toggle-icon" style="color: var(--clr-textLight) !important;">▼</span>
     </button>

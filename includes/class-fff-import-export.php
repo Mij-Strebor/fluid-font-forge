@@ -215,7 +215,7 @@ class FFF_ImportExport
             <input type="hidden" name="fff_export_settings" value="1">
             <button type="submit"
                     class="fff-btn fff-btn-secondary"
-                    title="<?php esc_attr_e('Export current settings to JSON file', 'fluid-font-forge'); ?>">
+                    data-tooltip="<?php esc_attr_e('Downloads a named JSON backup of your current settings. Use Save for automatic session-to-session persistence.', 'fluid-font-forge'); ?>">
                 <span class="dashicons dashicons-download" style="margin-top: 3px;"></span>
                 <?php esc_html_e('Export Settings', 'fluid-font-forge'); ?>
             </button>
@@ -238,7 +238,7 @@ class FFF_ImportExport
                    tabindex="-1" aria-hidden="true">
             <button type="button" class="fff-btn fff-btn-secondary"
                     id="fff-import-trigger"
-                    title="<?php esc_attr_e('Import settings from JSON file', 'fluid-font-forge'); ?>">
+                    data-tooltip="<?php esc_attr_e('Loads settings from a previously exported JSON backup. This replaces your current settings.', 'fluid-font-forge'); ?>">
                 <span class="dashicons dashicons-upload" style="margin-top: 3px;"></span>
                 <?php esc_html_e('Import Settings', 'fluid-font-forge'); ?>
             </button>

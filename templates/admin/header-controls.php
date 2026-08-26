@@ -38,8 +38,8 @@ if (!defined('ABSPATH')) {
             ?>
         </div>
         <div class="fff-autosave-flex">
-            <label data-tooltip="Automatically save changes as you make them">
-                <input type="checkbox" id="autosave-toggle" <?php echo $settings['autosaveEnabled'] ? 'checked="checked"' : ''; ?> data-tooltip="Toggle automatic saving of your font settings">
+            <label data-tooltip="Automatically saves your changes as you make them, without needing to click Save">
+                <input type="checkbox" id="autosave-toggle" <?php echo $settings['autosaveEnabled'] ? 'checked="checked"' : ''; ?>>
                 <span>Autosave</span>
             </label><button id="save-btn" class="fff-btn" data-tooltip="Saves settings so they reload next session. Use Export/Import for named backups.">
                 <span class="dashicons dashicons-yes" style="margin-top: 3px;"></span>

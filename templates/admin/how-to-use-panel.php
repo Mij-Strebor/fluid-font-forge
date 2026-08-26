@@ -19,7 +19,7 @@ $fluid_font_forge_is_expanded = isset($settings['howToUseExpanded']) ? $settings
 $fluid_font_forge_expanded_class = $fluid_font_forge_is_expanded ? 'expanded' : '';
 ?>
 <div class="fff-info-toggle-section">
-    <button class="fff-info-toggle <?php echo esc_attr($fluid_font_forge_expanded_class); ?>" data-toggle-target="info-content">
+    <button class="fff-info-toggle <?php echo esc_attr($fluid_font_forge_expanded_class); ?>" data-toggle-target="info-content" data-tooltip="Expand/Collapse">
         <span style="color: var(--clr-textLight) !important;">How to Use Fluid Font Forge</span>
         <span class="fff-toggle-icon" style="color: var(--clr-textLight) !important;">▼</span>
     </button>
