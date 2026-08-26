@@ -1877,7 +1877,7 @@ class FontClampAdvanced {
 
     row.innerHTML = `
     <td class="drag-handle" style="text-align: center; color: var(--clr-textMuted); cursor: grab; user-select: none;"
-      data-tooltip="Drag to reorder">⋮⋮</td>
+      data-tooltip="Drag to reorder" data-tooltip-position="right">⋮⋮</td>
     <td style="font-weight: 500; overflow: hidden; text-overflow: ellipsis;" title="${escapedDisplayName}"; font-size: 16px;">${displayText}</td>
     <td style="text-align: center; font-family: monospace; font-size: 16px;">${this.formatSize(
       size.min,

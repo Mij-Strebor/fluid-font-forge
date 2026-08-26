@@ -305,8 +305,10 @@ class SimpleTooltips {
   /**
    * Display tooltip near element
    *
-   * Positions tooltip above element by default, adjusts for viewport boundaries.
-   * Automatically handles positioning logic to keep tooltip visible.
+   * Positions the tooltip per the element's data-tooltip-position attribute
+   * ("top" [default], "bottom", "left", "right"), flipping to the opposite
+   * side automatically if there isn't room, then clamping to stay fully
+   * on-screen.
    *
    * @param {HTMLElement} element - Element to attach tooltip to
    * @param {string} text - Tooltip text content (may contain safe HTML: br, b, strong, i, em, code)
@@ -314,6 +316,10 @@ class SimpleTooltips {
    * @example
    * const button = document.querySelector('#save-btn');
    * tooltips.showTooltip(button, 'Save your changes');
+   *
+   * @example
+   * // <td data-tooltip="Drag to reorder" data-tooltip-position="right">
+   * tooltips.showTooltip(dragHandle, 'Drag to reorder');
    */
   showTooltip(element, text) {
     this.hideTooltip();
@@ -340,19 +346,60 @@ class SimpleTooltips {
 
     const rect = element.getBoundingClientRect();
     const tooltipRect = this.tooltip.getBoundingClientRect();
+    const position = element.dataset.tooltipPosition || "top";
+    const gap = 8;
 
-    let left =
-      rect.left + window.scrollX + rect.width / 2 - tooltipRect.width / 2;
-    let top = rect.top + window.scrollY - tooltipRect.height - 8;
+    let left, top;
 
-    // Adjust for viewport boundaries
+    switch (position) {
+      case "right":
+        left = rect.right + window.scrollX + gap;
+        top =
+          rect.top + window.scrollY + rect.height / 2 - tooltipRect.height / 2;
+        // Flip to the left if there's no room on the right
+        if (left + tooltipRect.width > window.innerWidth - 5) {
+          left = rect.left + window.scrollX - tooltipRect.width - gap;
+        }
+        break;
+
+      case "left":
+        left = rect.left + window.scrollX - tooltipRect.width - gap;
+        top =
+          rect.top + window.scrollY + rect.height / 2 - tooltipRect.height / 2;
+        // Flip to the right if there's no room on the left
+        if (left < 5) {
+          left = rect.right + window.scrollX + gap;
+        }
+        break;
+
+      case "bottom":
+        left =
+          rect.left + window.scrollX + rect.width / 2 - tooltipRect.width / 2;
+        top = rect.bottom + window.scrollY + gap;
+        // Flip above if there's no room below
+        if (top + tooltipRect.height > window.scrollY + window.innerHeight - 5) {
+          top = rect.top + window.scrollY - tooltipRect.height - gap;
+        }
+        break;
+
+      case "top":
+      default:
+        left =
+          rect.left + window.scrollX + rect.width / 2 - tooltipRect.width / 2;
+        top = rect.top + window.scrollY - tooltipRect.height - gap;
+        // Flip below if there's no room above
+        if (top < window.scrollY + 5) {
+          top = rect.bottom + window.scrollY + gap;
+        }
+        break;
+    }
+
+    // Clamp to stay fully within the viewport in both directions
     if (left < 5) left = 5;
     if (left + tooltipRect.width > window.innerWidth - 5) {
       left = window.innerWidth - tooltipRect.width - 5;
     }
-    if (top < window.scrollY + 5) {
-      top = rect.bottom + window.scrollY + 8;
-    }
+    if (top < window.scrollY + 5) top = window.scrollY + 5;
 
     this.tooltip.style.left = left + "px";
     this.tooltip.style.top = top + "px";
