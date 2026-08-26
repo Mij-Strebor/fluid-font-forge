@@ -1063,15 +1063,15 @@ class FontClampAdvanced {
     if (!tableButtons) return;
 
     tableButtons.innerHTML = `
-        <button id="add-size" class="fff-btn" data-tooltip="Add a new font size to the current tab" data-tooltip-position="top">
+        <button id="add-size" class="fff-btn" data-tooltip="Add a new font size to the current tab">
             <span class="dashicons dashicons-plus-alt" style="margin-top: 3px;"></span>
             Add Size
         </button>
-        <button id="reset-defaults" class="fff-btn" data-tooltip="Reset all font sizes to default values for this tab" data-tooltip-position="top">
+        <button id="reset-defaults" class="fff-btn" data-tooltip="Reset all font sizes to default values for this tab">
             <span class="dashicons dashicons-undo" style="margin-top: 3px;"></span>
             Reset
         </button>
-        <button id="clear-sizes" class="fff-btn" data-tooltip="Remove all font sizes from the current tab" data-tooltip-position="top">
+        <button id="clear-sizes" class="fff-btn" data-tooltip="Remove all font sizes from the current tab">
             <span class="dashicons dashicons-trash" style="margin-top: 3px;"></span>
             Clear All
         </button>
@@ -1877,7 +1877,7 @@ class FontClampAdvanced {
 
     row.innerHTML = `
     <td class="drag-handle" style="text-align: center; color: var(--clr-textMuted); cursor: grab; user-select: none;"
-      data-tooltip="Drag to reorder" data-tooltip-position="right">⋮⋮</td>
+      data-tooltip="Drag to reorder">⋮⋮</td>
     <td style="font-weight: 500; overflow: hidden; text-overflow: ellipsis;" title="${escapedDisplayName}"; font-size: 16px;">${displayText}</td>
     <td style="text-align: center; font-family: monospace; font-size: 16px;">${this.formatSize(
       size.min,
@@ -1889,9 +1889,9 @@ class FontClampAdvanced {
     )}</td>
     <td style="text-align: center; font-size: 16px;">${size.lineHeight}</td>
     <td style="text-align: center; padding: 2px;">
-      <button class="edit-btn" style="color: var(--clr-info); background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="Edit this font size" data-tooltip-position="top" aria-label="Edit this font size">✎</button>
-      <button class="skip-btn" style="color: ${size.skipped ? 'var(--clr-warning)' : 'var(--clr-success)'}; background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}" data-tooltip-position="top" data-skipped="${size.skipped ? 'true' : 'false'}" aria-label="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}">${size.skipped ? '☐' : '☑'}</button>
-      <button class="delete-btn" style="color: var(--clr-danger); background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px;" data-tooltip="Delete this font size" data-tooltip-position="top" aria-label="Delete this font size">🗑</button>
+      <button class="edit-btn" style="color: var(--clr-info); background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="Edit this font size" aria-label="Edit this font size">✎</button>
+      <button class="skip-btn" style="color: ${size.skipped ? 'var(--clr-warning)' : 'var(--clr-success)'}; background: none; border: none; cursor: pointer; margin-right: 6px; font-size: 16px; padding: 2px;" data-tooltip="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}" data-skipped="${size.skipped ? 'true' : 'false'}" aria-label="${size.skipped ? 'Click to include in CSS output' : 'Click to skip in CSS output'}">${size.skipped ? '☐' : '☑'}</button>
+      <button class="delete-btn" style="color: var(--clr-danger); background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px;" data-tooltip="Delete this font size" aria-label="Delete this font size">🗑</button>
     </td>
   `;
 
