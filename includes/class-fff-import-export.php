@@ -134,7 +134,7 @@ class FFF_ImportExport
     public function handle_import_ajax()
     {
         if (!isset($_POST['nonce']) ||
-            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'fluid_font_nonce')) {
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), FluidFontForge::NONCE_ACTION)) {
             wp_send_json_error(['message' => __('Security check failed', 'fluid-font-forge')]);
             return;
         }

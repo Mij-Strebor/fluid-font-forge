@@ -104,5 +104,5 @@ Only JSON files exported from this plugin are accepted (they carry an internal f
 
 ---
 
-*Generated for Fluid Font Forge v5.4.0*
+*Generated for Fluid Font Forge v5.4.1*
 *© 2025–2026 Jim R Forge, JimRForge.com — All rights reserved*

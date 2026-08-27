@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [5.4.1] — 2026-08-27
+
+### Added
+- **Tooltip positioning** — `data-tooltip-position` support implemented in SimpleTooltips, replacing the previously dead/unused attribute.
+
+### Fixed
+- **Core-interface data sync** — Stale global/event names were breaking sync between the core interface and the rest of the app.
+- **Tooltip inconsistencies** — Resolved inconsistent tooltip behavior across the admin interface; removed redundant native tooltips and icons from Copy CSS buttons.
+- **Accessibility** — Added missing `aria-label` attributes to icon-only row buttons; removed dead event constants.
+- **CSS custom properties** — Fixed undefined custom properties that were breaking two rules.
+- **AJAX handler bugs** — Fixed bugs and removed dead code in the `FluidFontForge` class.
+- **Import nonce duplication** — The import handler verified its nonce against a hardcoded string instead of the shared `NONCE_ACTION` constant; the value matched so this wasn't a live break, but it violated FFF's own no-duplication rule and risked a silent future break. Now references the constant directly.
+
+### Changed
+- **Community and Tools panel** — Reworked to match Fluid Space Forge's pattern.
+- **Project structure modernized** — Brought FFF in line with AFF/FSF conventions: added `.distignore`, `.phpcs.xml`, `LICENSE`, `RECOVERY-LOG.md`, `composer.json`; moved documentation into `docs/` and the roadmap into `dev-docs/ROADMAP.md`.
+- **Dead code removal** — Removed the unused `destroy()` method, the `sample-space-panel.php` template, and the classic-form import path.
+- **Documentation** — Corrected a stale CLAUDE.md claim that the main plugin class was un-namespaced (verified against actual code — it is namespaced); updated user manuals and images; refined default font-size categories in the roadmap to Headings/Body/Captions; added the AFF-compatible-output roadmap idea.
+- **Tested up to** — WordPress 7.1.
+- **Version** — Bumped to 5.4.1.
+
+---
+
 ## [5.4.0] — 2026-05-10
 
 ### New Features

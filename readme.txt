@@ -3,9 +3,9 @@ Contributors: mijstrebor
 Donate link: https://buymeacoffee.com/jimrweb
 Tags: typography, fonts, responsive, clamp, fluid
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 5.4.0
+Stable tag: 5.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,17 @@ The plugin saves all your configurations in the WordPress database. For backup o
 * **Perfect Fourth (1.333)**: Strong contrast for headlines
 * **Golden Ratio (1.618)**: Dramatic scaling for hero sections
 == Changelog ==
+
+= 5.4.1 =
+* Added: Tooltip positioning (data-tooltip-position) support in SimpleTooltips
+* Fixed: Stale global/event names breaking core-interface data sync
+* Fixed: Tooltip inconsistencies across the admin interface; removed redundant native tooltips/icons from Copy CSS buttons
+* Fixed: Missing aria-label on icon-only row buttons
+* Fixed: Undefined CSS custom properties breaking two rules
+* Fixed: AJAX handler bugs and dead code in the FluidFontForge class
+* Changed: Reworked Community and Tools panel to match Fluid Space Forge's pattern
+* Changed: Modernized project structure to match AFF/FSF conventions
+* Changed: Tested up to WordPress 7.1
 
 = 5.4.0 =
 * New: Project / Customer identification field in Settings — tag any configuration with a project or customer name (up to 16 characters). The identifier is embedded in the exported JSON filename (e.g. fluid-font-forge-settings-acme-corp-2026-05-10.json) and in the header comment of every generated CSS block, making it practical to build a named library of settings files — one per client or project. Thanks to @hughes888 for suggesting this feature.

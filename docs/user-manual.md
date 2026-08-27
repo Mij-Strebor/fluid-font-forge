@@ -1,6 +1,6 @@
 # User Manual — Fluid Font Forge
 
-**Version 5.4.0** · Professional fluid typography for WordPress
+**Version 5.4.1** · Professional fluid typography for WordPress
 
 Fluid Font Forge is an admin-only WordPress tool that generates CSS `clamp()` values for responsive, fluid font scaling. It lives under **Tools → Fluid Font Forge** in the WordPress admin and requires the `manage_options` capability (Administrator by default).
 
@@ -267,5 +267,5 @@ Either click **Save**, or enable **Autosave** in the Header Controls row.
 
 ---
 
-*Fluid Font Forge v5.4.0*
+*Fluid Font Forge v5.4.1*
 *© 2025–2026 Jim R Forge, JimRForge.com — All rights reserved*
