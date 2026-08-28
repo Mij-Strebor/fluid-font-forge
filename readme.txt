@@ -21,7 +21,7 @@ Fluid Font Forge is a comprehensive WordPress plugin that simplifies responsive 
 * **Skip entries for custom spacing** - Exclude font sizes from CSS output while maintaining scale progression
 * **Multiple output formats** - CSS classes, custom properties, HTML tags, and Tailwind config
 * **Interactive preview system** - Visual comparison of font sizes at different viewport widths
-* **Mathematical scaling ratios** - Based on musical harmony principles (Major Second, Perfect Fourth, Golden Ratio, etc.)
+* **Mathematical scaling ratios** - Based on musical harmony principles (Minor Second, Major Second, Minor Third, Major Third, Perfect Fourth)
 * **Drag-and-drop size management** - Reorder your font scale with intuitive interface
 * **Custom font preview** - Test with your actual web fonts using WOFF2 URLs
 * **Copy-to-clipboard functionality** - One-click CSS copying for immediate use
@@ -83,7 +83,7 @@ All modern browsers support clamp() (Chrome 79+, Firefox 75+, Safari 13.1+, Edge
 
 = How do I choose the right scaling ratio? =
 
-Start with Major Third (1.250) for body text or Perfect Fourth (1.333) for headlines. The Golden Ratio (1.618) creates dramatic size differences perfect for hero sections.
+Start with Major Third (1.250) for body text or Perfect Fourth (1.333) for headlines and hero sections — Perfect Fourth is the most dramatic ratio the plugin offers.
 
 = Can I use different scales for mobile and desktop? =
 
@@ -112,7 +112,6 @@ The plugin saves all your configurations in the WordPress database. For backup o
 * **Minor Third (1.200)**: Balanced hierarchy for most designs
 * **Major Third (1.250)**: Clear distinction between sizes
 * **Perfect Fourth (1.333)**: Strong contrast for headlines
-* **Golden Ratio (1.618)**: Dramatic scaling for hero sections
 == Changelog ==
 
 = 5.4.1 =
