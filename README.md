@@ -17,7 +17,7 @@ Fluid Font Forge simplifies responsive typography by generating CSS clamp() func
 
 ### Key Features
 
-- **Mathematical Typography Scaling** - Uses musical harmony ratios (Minor Second to Golden Ratio) for natural size progression
+- **Mathematical Typography Scaling** - Uses musical harmony ratios (Minor Second to Perfect Fourth) for natural size progression
 - **Skip Entries for Custom Spacing** - Exclude font sizes from CSS output while maintaining scale progression for greater control over typographic spacing
 - **Multiple Output Formats** - CSS classes, custom properties, HTML tags, and Tailwind configuration
 - **Real-time Preview** - See how fonts appear at different screen sizes instantly
@@ -105,7 +105,6 @@ module.exports = {
 | Minor Third | 1.200 | Balanced hierarchy |
 | Major Third | 1.250 | Strong contrast |
 | Perfect Fourth | 1.333 | Bold, dramatic scaling |
-| Golden Ratio | 1.618 | Harmonious, classical proportions |
 
 ## Browser Support
 
