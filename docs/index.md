@@ -6,7 +6,7 @@ title: Fluid Font Forge — Documentation
 
 A WordPress admin tool that generates CSS `clamp()` values for fluid, responsive typography — output as CSS classes, custom properties, Tailwind utilities, or HTML tag declarations, with a real-time preview.
 
-**Current release:** v5.4.1
+**Current release:** v5.4.2
 
 [Source code and downloads →](https://github.com/Mij-Strebor/fluid-font-forge)
 

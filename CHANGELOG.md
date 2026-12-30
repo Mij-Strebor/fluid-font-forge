@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [5.4.2] — 2026-12-30
+
+### Fixed
+- **Rem output didn't scale** — In rem mode the `vw` part of every `clamp()` value was 16 times too small, so fonts stayed at their minimum size at almost every width. **If you use rem output, copy your CSS again after updating.** Px output is unchanged.
+- **CSS header font sizes** — The header comment printed the px root sizes with a rem unit (`16rem` for 16px). It now converts them to the selected unit.
+- **Base size not kept** — The Base chosen on each tab is now saved, restored on reload, and included in Export and Import. Previously it returned to the built-in default, or to the top row if that name no longer existed, which could produce a broken scale.
+
+### Changed
+- **Reset (size table)** — Also returns that tab's Base to its default.
+- **Import** — A settings file from an earlier version has no saved Base, so the default Base is used.
+- **Documentation** — Removed claims of a Golden Ratio option, which the plugin never had; corrected the requirements, CSS examples, file list and links in the README; documented the saved Base, import limits and known limitations in the User Manual.
+- **Tested up to** — The plugin header now matches readme.txt (WordPress 7.1).
+- **Version** — Bumped to 5.4.2.
+
+---
+
 ## [5.4.1] — 2026-08-27
 
 ### Added

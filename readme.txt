@@ -5,7 +5,7 @@ Tags: typography, fonts, responsive, clamp, fluid
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 5.4.1
+Stable tag: 5.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,7 +75,7 @@ Absolutely. The preview system supports WOFF2 font URLs so you can see exactly h
 
 = Is the generated CSS production-ready? =
 
-Yes. The plugin generates clean, optimized CSS using best practices. The clamp() functions are supported in all modern browsers with automatic fallbacks.
+Yes. The plugin generates clean, optimized CSS using best practices. The clamp() functions are supported in all modern browsers. If you need to support older browsers, add your own fallback font sizes.
 
 = What browsers support CSS clamp()? =
 
@@ -91,7 +91,7 @@ The clamp() function automatically adjusts between your minimum and maximum view
 
 = Can I export my settings? =
 
-The plugin saves all your configurations in the WordPress database. For backup or migration, use WordPress's standard export/import tools or copy the generated CSS for manual implementation.
+Yes. Export Settings downloads your settings and size tables as a JSON file, and Import Settings loads that file on the same site or another one. Fill in Project / Customer to include a name in the filename.
 
 == Screenshots ==
 
@@ -112,7 +112,15 @@ The plugin saves all your configurations in the WordPress database. For backup o
 * **Minor Third (1.200)**: Balanced hierarchy for most designs
 * **Major Third (1.250)**: Clear distinction between sizes
 * **Perfect Fourth (1.333)**: Strong contrast for headlines
+
 == Changelog ==
+
+= 5.4.2 =
+* Fixed: In rem mode the generated clamp() values barely scaled, so fonts stayed at their minimum size. If you use rem output, copy your CSS again after updating. Px output is unchanged.
+* Fixed: The header comment in generated CSS now shows the min and max font sizes correctly in rem mode
+* Fixed: The Base size you choose for each tab is now kept after Save and reload, and is included in Export and Import
+* Changed: Resetting a size table also returns its Base to the default
+* Changed: Documentation corrected, including the list of available scale ratios
 
 = 5.4.1 =
 * Added: Tooltip positioning (data-tooltip-position) support in SimpleTooltips
@@ -217,6 +225,9 @@ The plugin saves all your configurations in the WordPress database. For backup o
 * WordPress coding standards compliance
 
 == Upgrade Notice ==
+
+= 5.4.2 =
+Fixes rem output that did not scale with the viewport. If you use rem units, copy your generated CSS again after updating.
 
 = 4.3.0 =
 Architecture modernization with PHP namespaces. No functional changes - purely internal improvements for code quality and WordPress standards compliance.

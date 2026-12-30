@@ -15,7 +15,7 @@
 
 - **Plugin name:** Fluid Font Forge
 - **Acronym / folder:** `fff` → `E:\projects\plugins\fff`
-- **Version:** v5.4.1
+- **Version:** v5.4.2
 - **GitHub:** https://github.com/Mij-Strebor/fluid-font-forge
 - **Text domain:** `fluid-font-forge`
 - **Admin page slug:** `fluid-font-forge`

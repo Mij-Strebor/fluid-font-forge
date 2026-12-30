@@ -6,10 +6,10 @@
 
 A WordPress plugin for creating responsive typography with CSS clamp() functions. Generate fluid font scaling that adapts smoothly across all viewport sizes.
 
-[![Version](https://img.shields.io/badge/version-5.4.1-blue.svg)](https://github.com/Mij-Strebor/fluid-font-forge)
+[![Version](https://img.shields.io/badge/version-5.4.2-blue.svg)](https://github.com/Mij-Strebor/fluid-font-forge)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-blue.svg)](https://wordpress.org/)
 [![License](https://img.shields.io/badge/license-GPL%20v2%2B-green.svg)](LICENSE)
-[![PHP](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple.svg)](https://php.net/)
 
 ## What is Fluid Font Forge?
 
@@ -46,10 +46,10 @@ Where `preferred_size` scales linearly based on viewport width, creating smooth 
 ## Basic Usage
 
 ### 1. Configure Settings
-Set your viewport range (default: 375px to 1620px) and font size range (default: 16px to 20px). Choose scaling ratios for small and large screens.
+Set your viewport range (default: 375px to 1620px) and font size range (default: 12px to 20px). Choose scaling ratios for small and large screens.
 
 ### 2. Manage Font Sizes
-Add, edit, or reorder font sizes using the interactive table. Each size automatically calculates responsive values based on your settings.
+Add, edit, or reorder font sizes using the interactive table. Choose a Base row; every other size is calculated from its distance to that row. The Base is remembered for each output format.
 
 ### 3. Preview Results
 View real-time previews showing how fonts appear at minimum and maximum viewport sizes.
@@ -59,10 +59,12 @@ Choose from four output formats and copy the generated CSS directly to your proj
 
 ## Output Formats
 
+These examples use the default settings with REM units selected.
+
 ### CSS Classes
 ```css
 .large {
-  font-size: clamp(1.25rem, 0.89rem + 1.8vw, 2.67rem);
+  font-size: clamp(0.844rem, 0.5964rem + 1.0564vw, 1.666rem);
   line-height: 1.4;
 }
 ```
@@ -70,14 +72,14 @@ Choose from four output formats and copy the generated CSS directly to your proj
 ### CSS Custom Properties
 ```css
 :root {
-  --fs-lg: clamp(1.25rem, 0.89rem + 1.8vw, 2.67rem);
+  --fs-lg: clamp(0.844rem, 0.5964rem + 1.0564vw, 1.666rem);
 }
 ```
 
 ### HTML Tag Styling
 ```css
 h1 {
-  font-size: clamp(2.07rem, 1.33rem + 3.7vw, 4.77rem);
+  font-size: clamp(1.52rem, -0.1345rem + 7.0593vw, 7.013rem);
   line-height: 1.2;
 }
 ```
@@ -88,8 +90,8 @@ module.exports = {
   theme: {
     extend: {
       fontSize: {
-        'base': 'clamp(1.000rem, 0.901rem + 0.49vw, 1.266rem)',
-        'lg': 'clamp(1.125rem, 1.001rem + 0.62vw, 1.424rem)'
+        'xl': 'clamp(0.844rem, 0.5964rem + 1.0564vw, 1.666rem)',
+        'base': 'clamp(0.75rem, 0.5994rem + 0.6426vw, 1.25rem)'
       }
     }
   }
@@ -119,7 +121,7 @@ For older browsers, consider providing fallback font sizes.
 ## Requirements
 
 - **WordPress**: 5.0 or higher
-- **PHP**: 7.4 or higher
+- **PHP**: 8.2 or higher
 - **Browser**: Modern browser with CSS clamp() support
 
 ## Plugin Architecture
@@ -129,14 +131,20 @@ fluid-font-forge/
 ├── fluid-font-forge.php              # Main plugin bootstrap
 ├── includes/
 │   ├── class-fluid-font-forge.php    # Core functionality
-│   └── class-default-data-factory.php # Default configurations
+│   ├── class-default-data-factory.php # Default configurations
+│   ├── class-fff-data-foundation.php # Settings validation for save and import
+│   ├── class-fff-import-export.php   # JSON export and import
+│   └── fff-import-export-init.php    # Import/export setup
 ├── assets/
 │   ├── css/
 │   │   ├── admin-styles.css          # Admin interface styling
 │   │   ├── forge-header.css          # Forge header system
-│   │   ├── typography-fix.css        # Typography standardization
-│   │   └── panel-fixes.css           # Panel layout fixes
-│   ├── js/admin-script.js            # Main admin controller
+│   │   ├── typography-enhancements.css # Typography standardization
+│   │   └── panel-layout.css          # Panel layout
+│   ├── js/
+│   │   ├── admin-script.js           # Main admin controller
+│   │   ├── css-generator.js          # clamp() and CSS output
+│   │   └── ...                       # Drag and drop, sample panel, validation, utilities
 │   ├── fonts/                        # Self-hosted Inter fonts
 │   └── images/                       # Forge banner assets
 ├── templates/admin/                  # PHP template partials
@@ -147,7 +155,7 @@ fluid-font-forge/
 
 ### Local Setup
 ```bash
-git clone https://github.com/jimrweb/fluid-font-forge.git
+git clone https://github.com/Mij-Strebor/fluid-font-forge.git
 cd fluid-font-forge
 ```
 
@@ -165,7 +173,7 @@ This project is licensed under GPL v2 or later. See the [LICENSE](LICENSE) file 
 ## Credits
 
 **Development**
-- [Jim R.](https://jimrweb.com) - Creator and lead developer
+- [Jim R.](https://jimrforge.com) - Creator and lead developer
 - [Claude AI](https://anthropic.com) - Development assistance and architecture guidance
 
 **Inspiration**
@@ -174,7 +182,7 @@ This project is licensed under GPL v2 or later. See the [LICENSE](LICENSE) file 
 
 ## Documentation
 
-- 📘 **[User Manual](docs/user-manual.md)** - Comprehensive guide with real-world use cases- 
+- 📘 **[User Manual](docs/user-manual.md)** - Every panel and setting explained
 - 📖 **[Quick Start Guide](docs/quick-start.md)** - Get started in 5 minutes 
 - 💬 **[GitHub Discussions](https://github.com/Mij-Strebor/fluid-font-forge/discussions)** - Ask questions
 
@@ -183,7 +191,6 @@ This project is licensed under GPL v2 or later. See the [LICENSE](LICENSE) file 
 ## Support
 
 - **Issues**: [GitHub Issues](https://github.com/Mij-Strebor/fluid-font-forge/issues)
-- **Documentation**: [GitHub Wiki](https://github.com/Mij-Strebor/fluid-font-forge/wiki) 
 - **Documentation**: [User Manual](docs/user-manual.md)
 - **Email**: jim@jimrforge.com
 

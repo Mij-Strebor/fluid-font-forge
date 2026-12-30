@@ -141,6 +141,7 @@ Steps are named outwards from medium:
 
 | Version | Feature |
 |---------|---------|
+| 5.4.2 | Rem clamp() scaling fix; Base size kept per tab through save, export and import; documentation corrections |
 | 5.4.0 | Project / Customer identification field — labels JSON exports and CSS output headers |
 | 5.3.4 | Button wrapping fix; controls row restructure; panel width fixes |
 | 5.3.3 | Forge header fixed height; missing CSS variables; About panel overflow fix |

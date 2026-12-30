@@ -3,14 +3,14 @@
 /**
  * Plugin Name: Fluid Font Forge
  * Description: Advanced fluid typography calculator with CSS clamp() generation for responsive font scaling.
- * Version: 5.4.1
+ * Version: 5.4.2
  * Author: Jim R (JimRForge)
  * Author URI: https://jimrforge.com
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: fluid-font-forge
  * Requires at least: 5.0
- * Tested up to: 6.9
+ * Tested up to: 7.1
  * Requires PHP: 8.2
  *
  * Copyright (c) 2020-2025 Jim R (JimRForge)
@@ -75,7 +75,7 @@ if ( ! defined( 'ABSPATH' ) ) {
    CORE PLUGIN CONSTANTS
    ========================================================================== */
 
-define('FLUID_FONT_FORGE_VERSION', '5.4.1');
+define('FLUID_FONT_FORGE_VERSION', '5.4.2');
 define('FLUID_FONT_FORGE_PATH', plugin_dir_path(__FILE__));
 define('FLUID_FONT_FORGE_URL', plugin_dir_url(__FILE__));
 
