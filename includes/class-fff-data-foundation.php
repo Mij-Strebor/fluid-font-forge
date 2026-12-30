@@ -208,6 +208,10 @@ trait DataFoundationTrait
             ? preg_replace('/[^a-zA-Z0-9 \-]/', '', substr($s['projectCustomer'], 0, 16))
             : '';
 
+        // Chosen base size per tab (P-FFF-025). Always set, so a file without it
+        // clears this site's old choice instead of applying it to the imported sizes.
+        $validated['settings']['baseValues'] = $this->sanitize_base_values($s['baseValues'] ?? []);
+
         // Sizes validation (if provided)
         if (isset($settings['sizes'])) {
             foreach (['class', 'variables', 'tags', 'tailwind'] as $type) {
@@ -218,6 +222,28 @@ trait DataFoundationTrait
         }
 
         return $validated;
+    }
+
+    /**
+     * Sanitize the chosen base size per tab (P-FFF-025)
+     *
+     * Keeps known tabs and numeric size ids only. Used by Save and Import.
+     *
+     * @param mixed $values Map of tab name to size id
+     * @return array Sanitized map
+     */
+    private function sanitize_base_values($values)
+    {
+        $base_values = [];
+        if (is_array($values)) {
+            foreach (self::VALID_TABS as $tab) {
+                if (isset($values[$tab]) && is_numeric($values[$tab])) {
+                    $base_values[$tab] = absint($values[$tab]);
+                }
+            }
+        }
+
+        return $base_values;
     }
 
     /**

@@ -103,6 +103,51 @@ const FontForgeUtils = {
   getCurrentSizes(activeTab = null, fontClampAdvanced = null) {
     return window.FontForgeData?.getSizes(activeTab) || [];
   },
+
+  /**
+   * Chosen base size per tab, kept in settings.baseValues so it survives
+   * Save and reload (P-FFF-025). Values are size ids.
+   *
+   * @returns {Object} Map of tab name to size id
+   */
+  getBaseValues() {
+    const data = window.fluidfontforgeAjax?.data;
+    if (!data) return {};
+    data.settings = data.settings || {};
+    const stored = data.settings.baseValues;
+    data.settings.baseValues =
+      stored && typeof stored === "object" && !Array.isArray(stored)
+        ? stored
+        : {};
+    return data.settings.baseValues;
+  },
+
+  /**
+   * @param {string} tab - Tab identifier
+   * @returns {string|null} Saved base size id for the tab, or null
+   */
+  getSavedBase(tab) {
+    const id = this.getBaseValues()[tab];
+    return id === undefined || id === null || id === "" ? null : String(id);
+  },
+
+  /**
+   * @param {string} tab - Tab identifier
+   * @param {string|number} id - Size id chosen as base
+   */
+  setSavedBase(tab, id) {
+    if (!tab || id === undefined || id === null || id === "") return;
+    this.getBaseValues()[tab] = parseInt(id, 10);
+  },
+
+  /**
+   * Forget the chosen base for a tab, so its built-in default applies again.
+   *
+   * @param {string} tab - Tab identifier
+   */
+  clearSavedBase(tab) {
+    delete this.getBaseValues()[tab];
+  },
 };
 
 window.FontForgeUtils = FontForgeUtils;
@@ -492,6 +537,7 @@ class FontClampEnhancedCoreInterface {
       activeTab: window.fluidFontForgeCore?.activeTab,
       unitType: window.fluidFontForgeCore?.unitType,
       autosaveEnabled: this.elements.autosaveToggle?.checked,
+      baseValues: FontForgeUtils.getBaseValues(),
     };
 
     const data = {
@@ -613,13 +659,22 @@ class FontClampEnhancedCoreInterface {
       return;
     }
 
+    // A saved base wins over the built-in default name (P-FFF-025).
+    const savedBase = FontForgeUtils.getSavedBase(tabName);
+    const savedExists =
+      savedBase !== null && currentSizes.some((s) => String(s.id) === savedBase);
+
     let defaultFound = false;
     currentSizes.forEach((size, index) => {
       const option = document.createElement("option");
       option.value = size.id;
       option.textContent = size[propertyName];
 
-      if (size[propertyName] === defaultValue) {
+      if (
+        savedExists
+          ? String(size.id) === savedBase
+          : size[propertyName] === defaultValue
+      ) {
         option.selected = true;
         defaultFound = true;
       }
@@ -894,6 +949,16 @@ class FontClampAdvanced {
         element.addEventListener("change", () => this.calculateSizes());
       }
     });
+
+    // Remember the chosen base per tab so Save keeps it (P-FFF-025).
+    if (this.elements.baseValueSelect) {
+      this.elements.baseValueSelect.addEventListener("change", (e) => {
+        FontForgeUtils.setSavedBase(
+          window.fluidFontForgeCore?.activeTab || "class",
+          e.target.value
+        );
+      });
+    }
 
     if (this.elements.projectCustomerInput) {
       this.elements.projectCustomerInput.addEventListener("input", () => {
@@ -1264,7 +1329,12 @@ class FontClampAdvanced {
     const activeTab = window.fluidFontForgeCore?.activeTab || "class";
     const sizes = this.getCurrentSizes();
 
-    const currentSelection = select.value;
+    // Prefer the saved base for this tab (P-FFF-025), then the current pick.
+    const savedBase = FontForgeUtils.getSavedBase(activeTab);
+    const currentSelection =
+      savedBase !== null && sizes.some((s) => String(s.id) === savedBase)
+        ? savedBase
+        : select.value;
 
     select.innerHTML = "";
     select.disabled = false;
@@ -2201,6 +2271,7 @@ class FontClampAdvanced {
       previewFontUrl: this.elements.previewFontUrlInput?.value,
       autosaveEnabled: this.elements.autosaveToggle?.checked,
       projectCustomer: this.elements.projectCustomerInput?.value || "",
+      baseValues: FontForgeUtils.getBaseValues(),
     };
 
     const allSizes = {
@@ -2827,6 +2898,11 @@ class FontClampAdvanced {
             ];
           }
         }
+
+        // Back to the default base too, before the sizes are calculated from it.
+        FontForgeUtils.clearSavedBase(activeTab);
+        window.fluidFontForgeCore?.updateBaseValueDropdown(activeTab);
+
         this.calculateSizes();
         this.renderSizes();
         this.updatePreview();
