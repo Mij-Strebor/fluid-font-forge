@@ -269,9 +269,15 @@ class CSSGeneratorController {
     const d = new Date();
     const dateStr = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 
-    const unit = unitType || "px";
-    const minFont = `${minRootSize}${unit}`;
-    const maxFont = `${maxRootSize}${unit}`;
+    // The root sizes are entered in px; show them in the selected output unit,
+    // converting for rem (rem output used to print "16rem" for 16px).
+    const pxPerRem = this.advanced.constants?.BROWSER_DEFAULT_FONT_SIZE || 16;
+    const fmtFont = (px) =>
+      unitType === "rem"
+        ? `${parseFloat((px / pxPerRem).toFixed(3))}rem`
+        : `${px}px`;
+    const minFont = fmtFont(minRootSize);
+    const maxFont = fmtFont(maxRootSize);
     const customerLine = projectCustomer ? `\n   Project / Customer: ${projectCustomer}` : "";
 
     if (style === "js") {
@@ -313,7 +319,8 @@ class CSSGeneratorController {
    * Mathematical approach:
    * - slope = (maxSize - minSize) / (maxViewport - minViewport)
    * - intersection = -minViewport * slope + minSize
-   * - preferred = intersection + (slope * 100)vw
+   * - preferred = intersection + (slope * pxPerUnit * 100)vw
+   *   (pxPerUnit = 16 in rem mode, because viewports are px; 1 in px mode)
    * - result = clamp(minSize, preferred, maxSize)
    *
    * @param {number} minSize - Minimum font size
@@ -344,7 +351,13 @@ class CSSGeneratorController {
 
     const slope = (maxSize - minSize) / (maxViewport - minViewport);
     const intersection = -minViewport * slope + minSize;
-    const slopeInViewportWidth = (slope * 100).toFixed(4);
+    // Viewports are px. In rem mode the slope is rem per px, so convert it to
+    // px per px (× browser default font size) before expressing it in vw.
+    const pxPerUnit =
+      unitType === "rem"
+        ? this.advanced.constants?.BROWSER_DEFAULT_FONT_SIZE || 16
+        : 1;
+    const slopeInViewportWidth = (slope * pxPerUnit * 100).toFixed(4);
 
     const intersectionValue =
       unitType === "rem"
