@@ -7,7 +7,7 @@
  * Eliminates duplication between PHP and JavaScript by providing centralized defaults.
  *
  * @package FluidFontForge
- * @version 5.0.0
+ * @version 5.4.2
  * @since 4.2.0
  */
 

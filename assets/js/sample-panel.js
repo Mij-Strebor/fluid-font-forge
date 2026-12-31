@@ -6,7 +6,7 @@
  * typography scales between minimum and maximum viewport sizes.
  *
  * @package FluidFontForge
- * @version 5.0.0
+ * @version 5.4.2
  * @author Jim R (JimRForge)
  * @link https://jimrforge.com
  * @since 4.2.0
@@ -365,7 +365,7 @@ class SamplePanelController {
     const maxViewport = parseFloat(
       this.elements.maxViewportInput?.value || 1620
     );
-    const minRootSize = parseFloat(this.elements.minRootSizeInput?.value || 16);
+    const minRootSize = parseFloat(this.elements.minRootSizeInput?.value || 12);
     const maxRootSize = parseFloat(this.elements.maxRootSizeInput?.value || 20);
     const unitType = window.fluidFontForgeCore?.unitType || "rem";
 

@@ -9,7 +9,7 @@
  * @package    FluidFontForge
  * @subpackage DataFoundation
  * @since      5.3.0
- * @version    5.3.0
+ * @version    5.4.2
  * @author     Jim R Forge
  * @link       https://jimrforge.com
  * @license    GPL-2.0-or-later

@@ -13,13 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rem output didn't scale** — In rem mode the `vw` part of every `clamp()` value was 16 times too small, so fonts stayed at their minimum size at almost every width. **If you use rem output, copy your CSS again after updating.** Px output is unchanged.
 - **CSS header font sizes** — The header comment printed the px root sizes with a rem unit (`16rem` for 16px). It now converts them to the selected unit.
 - **Base size not kept** — The Base chosen on each tab is now saved, restored on reload, and included in Export and Import. Previously it returned to the built-in default, or to the top row if that name no longer existed, which could produce a broken scale.
+- **Tailwind sizes not saved** — Edits to the Tailwind size table are now stored by Save and Autosave, and included in Export.
+- **Panels not remembered** — The About, How to Use, Sample Text and Font Scale panels now reopen the way you left them. Save used to reset them.
+- **Autosave switching off** — Expanding or collapsing a panel no longer turns off the stored Autosave setting.
+- **Import changed the scale ratio** — Importing a file that used 1.200 (Minor Third) or 1.250 (Major Third) selected 1.067 instead. The ratio is now kept.
+- **Settings Reset** — Min Viewport Font Size now resets to the 12px default instead of 16px.
+- **Max Viewport Width** — Must now be greater than the minimum width. Equal widths could not produce a valid `clamp()`.
 
 ### Changed
 - **Reset (size table)** — Also returns that tab's Base to its default.
 - **Import** — A settings file from an earlier version has no saved Base, so the default Base is used.
-- **Documentation** — Removed claims of a Golden Ratio option, which the plugin never had; corrected the requirements, CSS examples, file list and links in the README; documented the saved Base, import limits and known limitations in the User Manual.
+- **Documentation** — Removed claims of a Golden Ratio option, which the plugin never had; corrected the requirements, CSS examples, file list and links in the README; documented the saved Base and the correct setting ranges in the User Manual.
 - **Tested up to** — The plugin header now matches readme.txt (WordPress 7.1).
-- **Version** — Bumped to 5.4.2.
+- **Version** — Bumped to 5.4.2, including the version tag in every source file.
 
 ---
 

@@ -66,7 +66,7 @@ The admin page (**Tools → Fluid Font Forge**) is a single scrolling page, in t
 9. **Generated CSS (All Classes)** — the full CSS output for the active tab.
 10. **Community & Tools** — links to documentation, related Jim R Forge plugins, and support options.
 
-Click a section's heading to expand or collapse it (About, How to Use, Sample Text, Font Scale). The expanded or collapsed state may not be kept after a reload.
+Click a section's heading to expand or collapse it (About, How to Use, Sample Text, Font Scale). Each section reopens the way you left it.
 
 ---
 
@@ -75,14 +75,16 @@ Click a section's heading to expand or collapse it (About, How to Use, Sample Te
 | Control | Description |
 |---|---|
 | **Select Font Units to Use** (PX / REM) | Switches every size field and every generated CSS value between pixels and rem. Default: **PX**. |
-| **Min Viewport Font Size** | The root font size, in px, at the minimum viewport width. Range: 1–100px. Default: **12px**. |
-| **Min Viewport Width** | The screen width where the minimum size applies. Range: 200–5000px. Default: **375px**. |
-| **Max Viewport Font Size** | The root font size, in px, at the maximum viewport width. Default: **20px**. |
-| **Max Viewport Width** | The screen width where the maximum size applies. Default: **1620px**. |
+| **Min Viewport Font Size** | The root font size, in px, at the minimum viewport width. Range: 8–32px. Default: **12px**. |
+| **Min Viewport Width** | The screen width where the minimum size applies. Range: 200–992px. Default: **375px**. |
+| **Max Viewport Font Size** | The root font size, in px, at the maximum viewport width. Range: from the min size up to 80px. Default: **20px**. |
+| **Max Viewport Width** | The screen width where the maximum size applies. Range: above the min width, up to 1920px. Default: **1620px**. |
 | **Min Viewport Font Scaling** | The scale ratio used to calculate other rows at the minimum viewport. Default: **1.125 (Major Second)**. |
 | **Max Viewport Font Scaling** | The scale ratio used to calculate other rows at the maximum viewport. Default: **1.333 (Perfect Fourth)**. |
 | **Project / Customer** | An optional label, up to 16 characters (letters, numbers, spaces, dashes). Appears in the exported settings filename and in the header comment of every generated CSS output — useful for keeping a named library of settings per client. |
-| **Reset** (top of panel) | Resets the viewport range, scale ratios and root font sizes, and clears Project/Customer. Min Viewport Font Size is set to **16px**, not the 12px a new installation starts with. The unit (PX / REM) and your font size table entries aren't changed, but the calculated sizes will be. |
+| **Reset** (top of panel) | Resets the viewport range, scale ratios and root font sizes to the defaults above, and clears Project/Customer. The unit (PX / REM) and your font size table entries aren't changed, but the calculated sizes will be. |
+
+A value outside its range is corrected automatically after a short message.
 
 ### Scale Ratio Options
 
@@ -206,11 +208,10 @@ Copying works best when your WordPress admin is served over HTTPS. Without HTTPS
 
 ## 9. Saving, Autosave, and Reset
 
-- **Save** (Header Controls row) — stores the current settings, each tab's Base, and the Class, Variables and Tags size tables so they reload on your next visit.
-- **Known limitation: Tailwind** — edits to the Tailwind size table aren't stored by Save or Autosave and are lost on reload. Copy the Tailwind output before you leave the page.
+- **Save** (Header Controls row) — stores the current settings, each tab's Base, and all four size tables so they reload on your next visit.
 - **Autosave** toggle — when enabled, saves automatically every 30 seconds.
 - Leaving the page with unsaved changes triggers a browser "leave site?" confirmation.
-- **Reset** in the Settings panel resets the viewport, root sizes, scales and Project/Customer (see §3 for the values). **Reset** above the table resets only the current tab's size rows and Base. These are independent — resetting settings does not reset your size tables, and vice versa.
+- **Reset** in the Settings panel resets the viewport, root sizes, scales and Project/Customer (see §3 for the defaults). **Reset** above the table resets only the current tab's size rows and Base. These are independent — resetting settings does not reset your size tables, and vice versa.
 
 ---
 
@@ -220,20 +221,13 @@ Located in the Header Controls row, next to Preview Font.
 
 ### Export Settings
 
-Saves your current settings, then downloads a timestamped JSON file containing your global settings, each tab's Base, and all four tabs' size tables. The Tailwind table is exported as last stored, without edits made on the page (see §9). If **Project / Customer** is set, its slug is included in the filename, e.g. `fluid-font-forge-settings-acme-corp-2026-05-10-143022.json`. Useful for backups, migrating between sites, or keeping a per-client settings library.
+Saves your current settings, then downloads a timestamped JSON file containing your global settings, each tab's Base, and all four tabs' size tables. If **Project / Customer** is set, its slug is included in the filename, e.g. `fluid-font-forge-settings-acme-corp-2026-05-10-143022.json`. Useful for backups, migrating between sites, or keeping a per-client settings library.
 
 ### Import Settings
 
 Uploads a previously exported JSON file and replaces your current settings and size tables. You'll be asked to confirm first — **this cannot be undone**. Only `.json` files are accepted, and the file must carry this plugin's internal format marker (`fff_format: fluid-font-forge`); JSON exported from anything else is rejected with an error rather than silently corrupting your data.
 
-Import accepts a narrower range of values than the Settings panel. A file outside these limits is rejected:
-
-| Setting | Accepted on import |
-|---|---|
-| Min Viewport Font Size | 8–32px |
-| Max Viewport Font Size | From the min size up to 80px |
-| Min Viewport Width | 200–992px |
-| Max Viewport Width | Above the min width, up to 1920px |
+Font sizes and viewport widths must be within the ranges listed in §3; a file with values outside them is rejected.
 
 Files exported before version 5.4.2 don't contain a Base, so each tab uses its default Base after import.
 
@@ -281,7 +275,7 @@ Confirm the URL is publicly reachable over HTTPS. Google Fonts links and WordPre
 Browsers limit clipboard access on pages without HTTPS. Confirm your wp-admin is served over HTTPS, or select and copy the CSS text manually from the output panel.
 
 **Changes aren't persisting between visits**
-Either click **Save**, or enable **Autosave** in the Header Controls row. Tailwind table edits aren't stored yet (see §9).
+Either click **Save**, or enable **Autosave** in the Header Controls row.
 
 ---
 

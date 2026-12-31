@@ -5,6 +5,7 @@
  * Eliminates scattered size retrieval patterns and provides consistent API.
  *
  * @package FluidFontForge
+ * @version 5.4.2
  * @since 4.0.2
  */
 

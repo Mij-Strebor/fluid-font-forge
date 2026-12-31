@@ -119,6 +119,11 @@ Yes. Export Settings downloads your settings and size tables as a JSON file, and
 * Fixed: In rem mode the generated clamp() values barely scaled, so fonts stayed at their minimum size. If you use rem output, copy your CSS again after updating. Px output is unchanged.
 * Fixed: The header comment in generated CSS now shows the min and max font sizes correctly in rem mode
 * Fixed: The Base size you choose for each tab is now kept after Save and reload, and is included in Export and Import
+* Fixed: Edits to the Tailwind size table are now saved and exported
+* Fixed: Expanded and collapsed panels are remembered, and toggling one no longer turns off Autosave
+* Fixed: Importing settings with a 1.200 or 1.250 scale ratio no longer changes it to 1.067
+* Fixed: Settings Reset uses the 12px default for Min Viewport Font Size instead of 16px
+* Changed: Max Viewport Width must be greater than Min Viewport Width
 * Changed: Resetting a size table also returns its Base to the default
 * Changed: Documentation corrected, including the list of available scale ratios
 

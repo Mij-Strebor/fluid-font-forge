@@ -5,7 +5,7 @@
  * real-time CSS clamp() generation, and responsive font previews.
  *
  * @package FluidFontForge
- * @version 5.1.0
+ * @version 5.4.2
  * @since 1.0.0
  *
  * Vanilla JS only — no jQuery, no external CDN dependencies.
@@ -147,6 +147,65 @@ const FontForgeUtils = {
    */
   clearSavedBase(tab) {
     delete this.getBaseValues()[tab];
+  },
+
+  /**
+   * Save all settings and size tables.
+   *
+   * The server replaces the stored settings with what it receives, so every
+   * save must send all of them: anything left out returns to its default.
+   *
+   * @returns {Promise<void>} Rejects if the request or the save fails
+   */
+  async saveAll() {
+    const value = (id) => document.getElementById(id)?.value;
+    const isExpanded = (id) =>
+      document.getElementById(id)?.classList.contains("expanded") ?? true;
+    const data = window.fluidfontforgeAjax.data || {};
+
+    const settings = {
+      minRootSize: value("min-root-size"),
+      maxRootSize: value("max-root-size"),
+      minViewport: value("min-viewport"),
+      maxViewport: value("max-viewport"),
+      minScale: value("min-scale"),
+      maxScale: value("max-scale"),
+      unitType: window.fluidFontForgeCore?.unitType,
+      activeTab: window.fluidFontForgeCore?.activeTab,
+      previewFontUrl: value("preview-font-url"),
+      projectCustomer: value("project-customer") || "",
+      autosaveEnabled: Boolean(
+        document.getElementById("autosave-toggle")?.checked
+      ),
+      baseValues: this.getBaseValues(),
+      aboutExpanded: isExpanded("about-content"),
+      howToUseExpanded: isExpanded("info-content"),
+      sampleTextExpanded: isExpanded("sample-text-content"),
+      fontScaleExpanded: isExpanded("font-preview-content"),
+    };
+
+    const sizes = {
+      classSizes: data.classSizes || [],
+      variableSizes: data.variableSizes || [],
+      tagSizes: data.tagSizes || [],
+      tailwindSizes: data.tailwindSizes || [],
+    };
+
+    const response = await fetch(window.fluidfontforgeAjax.ajaxurl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        action: "fluidfontforge_save_font_clamp_settings",
+        nonce: window.fluidfontforgeAjax.nonce,
+        settings: JSON.stringify(settings),
+        sizes: JSON.stringify(sizes),
+      }),
+      signal: AbortSignal.timeout(30000),
+    });
+    const result = await response.json();
+    if (!result.success) {
+      throw new Error(result.data?.message || "Save failed");
+    }
   },
 };
 
@@ -516,46 +575,8 @@ class FontClampEnhancedCoreInterface {
    * @private
    */
   savePanelStates() {
-    const panelStates = {
-      aboutExpanded: document.getElementById("about-content")?.classList.contains("expanded") ?? true,
-      howToUseExpanded: document.getElementById("info-content")?.classList.contains("expanded") ?? true,
-      sampleTextExpanded: document.getElementById("sample-text-content")?.classList.contains("expanded") ?? true,
-      fontScaleExpanded: document.getElementById("font-preview-content")?.classList.contains("expanded") ?? true,
-    };
-
-    // Include all font size settings so we never overwrite them with defaults
-    const controlSettings = {
-      minRootSize: document.getElementById("min-root-size")?.value,
-      maxRootSize: document.getElementById("max-root-size")?.value,
-      minViewport: document.getElementById("min-viewport")?.value,
-      maxViewport: document.getElementById("max-viewport")?.value,
-      minScale: document.getElementById("min-scale")?.value,
-      maxScale: document.getElementById("max-scale")?.value,
-      previewFontUrl: document.getElementById("preview-font-url")?.value,
-      projectCustomer: document.getElementById("project-customer")?.value || "",
-      ...panelStates,
-      activeTab: window.fluidFontForgeCore?.activeTab,
-      unitType: window.fluidFontForgeCore?.unitType,
-      autosaveEnabled: this.elements.autosaveToggle?.checked,
-      baseValues: FontForgeUtils.getBaseValues(),
-    };
-
-    const data = {
-      action: "fluidfontforge_save_font_clamp_settings",
-      nonce: window.fluidfontforgeAjax.nonce,
-      settings: JSON.stringify(controlSettings),
-      sizes: JSON.stringify({
-        classSizes: window.fluidfontforgeAjax?.data?.classSizes || [],
-        variableSizes: window.fluidfontforgeAjax?.data?.variableSizes || [],
-        tagSizes: window.fluidfontforgeAjax?.data?.tagSizes || [],
-        tailwindSizes: window.fluidfontforgeAjax?.data?.tailwindSizes || [],
-      }),
-    };
-
-    fetch(window.fluidfontforgeAjax.ajaxurl, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(data),
+    FontForgeUtils.saveAll().catch((error) => {
+      window.Logger?.error("Saving panel states failed:", error);
     });
   }
 
@@ -815,7 +836,7 @@ class FontClampAdvanced {
     this.autosaveTimer = null;
 
     this.constants = this.initializeConstants();
-    this.version = window.fluidfontforgeAjax?.version || "4.0.5";
+    this.version = window.fluidfontforgeAjax?.version || "unknown";
 
     this.updatePreview = this.debounce(this.updatePreview.bind(this), 150);
     this.calculateSizes = this.debounce(this.calculateSizes.bind(this), 300);
@@ -836,10 +857,12 @@ class FontClampAdvanced {
   initializeConstants() {
     return (
       window.fluidfontforgeAjax?.constants || {
-        DEFAULT_MIN_ROOT_SIZE: 16,
+        DEFAULT_MIN_ROOT_SIZE: 12,
         DEFAULT_MAX_ROOT_SIZE: 20,
         DEFAULT_MIN_VIEWPORT: 375,
         DEFAULT_MAX_VIEWPORT: 1620,
+        DEFAULT_MIN_SCALE: 1.125,
+        DEFAULT_MAX_SCALE: 1.333,
         DEFAULT_BODY_LINE_HEIGHT: 1.4,
         DEFAULT_HEADING_LINE_HEIGHT: 1.2,
         BROWSER_DEFAULT_FONT_SIZE: 16,
@@ -2202,31 +2225,35 @@ class FontClampAdvanced {
           window.fluidFontNotices = new WordPressAdminNotices();
         }
 
+        const c = this.constants;
+        const minScale = Number(c.DEFAULT_MIN_SCALE).toFixed(3);
+        const maxScale = Number(c.DEFAULT_MAX_SCALE).toFixed(3);
+
         window.fluidFontNotices.confirm(
-          `Reset all settings to default values?<br><br>This will reset:<br>- Min Font Size to 16px<br>- Max Font Size to 20px<br>- Min Viewport Width to 375px<br>- Max Viewport Width to 1620px<br>- Min Scale to 1.125 (Major Second)<br>- Max Scale to 1.333 (Perfect Fourth)<br>- Project / Customer to blank<br><br>Your font size entries will not be affected, but their calculated values could change.`,
+          `Reset settings to default values?<br><br>This will reset:<br>- Min Font Size to ${c.DEFAULT_MIN_ROOT_SIZE}px<br>- Max Font Size to ${c.DEFAULT_MAX_ROOT_SIZE}px<br>- Min Viewport Width to ${c.DEFAULT_MIN_VIEWPORT}px<br>- Max Viewport Width to ${c.DEFAULT_MAX_VIEWPORT}px<br>- Min Scale to ${minScale} (${this.cssGenerator._scaleName(minScale)})<br>- Max Scale to ${maxScale} (${this.cssGenerator._scaleName(maxScale)})<br>- Project / Customer to blank<br><br>The font unit (PX / REM) and your font size entries will not be changed, but the calculated sizes could change.`,
           () => {
             // Reset Min/Max Root Size
             if (this.elements.minRootSizeInput) {
-              this.elements.minRootSizeInput.value = 16;
+              this.elements.minRootSizeInput.value = c.DEFAULT_MIN_ROOT_SIZE;
             }
             if (this.elements.maxRootSizeInput) {
-              this.elements.maxRootSizeInput.value = 20;
+              this.elements.maxRootSizeInput.value = c.DEFAULT_MAX_ROOT_SIZE;
             }
 
             // Reset Min/Max Viewport Width
             if (this.elements.minViewportInput) {
-              this.elements.minViewportInput.value = 375;
+              this.elements.minViewportInput.value = c.DEFAULT_MIN_VIEWPORT;
             }
             if (this.elements.maxViewportInput) {
-              this.elements.maxViewportInput.value = 1620;
+              this.elements.maxViewportInput.value = c.DEFAULT_MAX_VIEWPORT;
             }
 
             // Reset Min/Max Scale dropdowns
             if (this.elements.minScaleSelect) {
-              this.elements.minScaleSelect.value = "1.125"; // Major Second
+              this.elements.minScaleSelect.value = minScale;
             }
             if (this.elements.maxScaleSelect) {
-              this.elements.maxScaleSelect.value = "1.333"; // Perfect Fourth
+              this.elements.maxScaleSelect.value = maxScale;
             }
 
             // Reset Project/Customer
@@ -2246,7 +2273,7 @@ class FontClampAdvanced {
               window.fluidFontNotices = new WordPressAdminNotices();
             }
             window.fluidFontNotices.success(
-              `<strong>Settings Reset:</strong> All settings have been restored to default values.`
+              `<strong>Settings Reset:</strong> The settings have been restored to their default values.`
             );
           }
         );
@@ -2259,45 +2286,7 @@ class FontClampAdvanced {
    * Returns a Promise that resolves on success and rejects on failure.
    */
   performSave() {
-    const settings = {
-      minRootSize: this.elements.minRootSizeInput?.value,
-      maxRootSize: this.elements.maxRootSizeInput?.value,
-      minViewport: this.elements.minViewportInput?.value,
-      maxViewport: this.elements.maxViewportInput?.value,
-      minScale: this.elements.minScaleSelect?.value,
-      maxScale: this.elements.maxScaleSelect?.value,
-      unitType: window.fluidFontForgeCore?.unitType,
-      activeTab: window.fluidFontForgeCore?.activeTab,
-      previewFontUrl: this.elements.previewFontUrlInput?.value,
-      autosaveEnabled: this.elements.autosaveToggle?.checked,
-      projectCustomer: this.elements.projectCustomerInput?.value || "",
-      baseValues: FontForgeUtils.getBaseValues(),
-    };
-
-    const allSizes = {
-      classSizes: window.fluidfontforgeAjax?.data?.classSizes || [],
-      variableSizes: window.fluidfontforgeAjax?.data?.variableSizes || [],
-      tagSizes: window.fluidfontforgeAjax?.data?.tagSizes || [],
-    };
-
-    const data = {
-      action: "fluidfontforge_save_font_clamp_settings",
-      nonce: window.fluidfontforgeAjax.nonce,
-      settings: JSON.stringify(settings),
-      sizes: JSON.stringify(allSizes),
-    };
-
-    return fetch(window.fluidfontforgeAjax.ajaxurl, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(data),
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        if (!result.success) {
-          throw new Error(result.data?.message || "Save failed");
-        }
-      });
+    return FontForgeUtils.saveAll();
   }
 
   /**

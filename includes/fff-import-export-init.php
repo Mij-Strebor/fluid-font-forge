@@ -8,7 +8,7 @@
  * @package    FluidFontForge
  * @subpackage Integration
  * @since      5.3.0
- * @version    5.3.0
+ * @version    5.4.2
  * @author     Jim R Forge
  */
 

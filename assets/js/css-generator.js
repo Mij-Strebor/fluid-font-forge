@@ -6,7 +6,7 @@
  * proper syntax and formatting for immediate use in production code.
  *
  * @package FluidFontForge
- * @version 5.0.0
+ * @version 5.4.2
  * @author Jim R (JimRForge)
  * @link https://jimrforge.com
  * @since 4.2.0

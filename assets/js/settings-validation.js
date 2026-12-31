@@ -1,10 +1,11 @@
 /**
- * Settings Validation for Fluid Font Forge v5.1.2
+ * Settings Validation for Fluid Font Forge
  *
  * Validates settings inputs and displays error modals when values are out of range.
  * Automatically corrects invalid values after 3 seconds.
  *
  * @package FluidFontForge
+ * @version 5.4.2
  * @since 5.1.2
  */
 
@@ -157,10 +158,10 @@
         break;
 
       case "max-viewport":
-        if (value < minViewport) {
+        if (value <= minViewport) {
           isValid = false;
-          errorMessage = `Max Viewport Width must be at least ${minViewport}px (current Min Viewport Width)`;
-          correctedValue = minViewport;
+          errorMessage = `Max Viewport Width must be greater than ${minViewport}px (current Min Viewport Width)`;
+          correctedValue = minViewport + 1;
         } else if (value > LIMITS.MAX_VIEWPORT_MAX) {
           isValid = false;
           errorMessage = `Max Viewport Width must not exceed ${LIMITS.MAX_VIEWPORT_MAX}px`;

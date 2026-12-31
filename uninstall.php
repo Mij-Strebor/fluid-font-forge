@@ -20,7 +20,7 @@
  * @package    FluidFontForge
  * @subpackage Uninstall
  * @author     Jim R (JimRForge)
- * @version    4.1.0
+ * @version    5.4.2
  * @link       https://jimrforge.com
  */
 

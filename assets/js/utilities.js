@@ -3,7 +3,7 @@
  *
  * @file utilities.js
  * @package FluidFontForge
- * @version 5.0.0
+ * @version 5.4.2
  * @since 1.0.0
  *
  * Self-contained utility classes and objects with no external dependencies.

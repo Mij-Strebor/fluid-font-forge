@@ -6,7 +6,7 @@
  * for size arrays across different tab types.
  *
  * @package FluidFontForge
- * @version 5.0.0
+ * @version 5.4.2
  * @author Jim R (JimRForge)
  * @link https://jimrforge.com
  * @since 4.2.0

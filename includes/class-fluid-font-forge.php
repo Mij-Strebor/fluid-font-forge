@@ -24,7 +24,7 @@
  * @package    FluidFontForge
  * @subpackage Core
  * @since      1.0.0
- * @version    5.0.0
+ * @version    5.4.2
  * @author     Jim R (JimRForge)
  * @link       https://jimrforge.com
  * @license    GPL-2.0-or-later
@@ -673,7 +673,7 @@ class FluidFontForge
 
             // Sanitize individual setting values
             if (is_array($settings)) {
-                $settings['minRootSize'] = absint($settings['minRootSize'] ?? 16);
+                $settings['minRootSize'] = absint($settings['minRootSize'] ?? self::DEFAULT_MIN_ROOT_SIZE);
                 $settings['maxRootSize'] = absint($settings['maxRootSize'] ?? 20);
                 $settings['minViewport'] = absint($settings['minViewport'] ?? 375);
                 $settings['maxViewport'] = absint($settings['maxViewport'] ?? 1620);
@@ -725,11 +725,15 @@ class FluidFontForge
             $result2 = update_option(self::OPTION_CLASS_SIZES, $sizes['classSizes'] ?? []);
             $result3 = update_option(self::OPTION_VARIABLE_SIZES, $sizes['variableSizes'] ?? []);
             $result4 = update_option(self::OPTION_TAG_SIZES, $sizes['tagSizes'] ?? []);
+            // A page still running a cached older script doesn't send this key; don't wipe the table.
+            $result5 = isset($sizes['tailwindSizes'])
+                ? update_option(self::OPTION_TAILWIND_SIZES, $sizes['tailwindSizes'])
+                : false;
 
             wp_send_json_success([
                 'message' => 'All data saved to database successfully',
                 'saved_settings' => $result1,
-                'saved_sizes' => $result2 && $result3 && $result4,
+                'saved_sizes' => $result2 && $result3 && $result4 && $result5,
                 'timestamp' => time()
             ]);
         } catch (Exception $e) {

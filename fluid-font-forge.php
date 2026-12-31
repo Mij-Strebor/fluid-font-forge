@@ -13,7 +13,7 @@
  * Tested up to: 7.1
  * Requires PHP: 8.2
  *
- * Copyright (c) 2020-2025 Jim R (JimRForge)
+ * Copyright (c) 2020-2026 Jim R (JimRForge)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -85,7 +85,7 @@ define('FLUID_FONT_FORGE_URL', plugin_dir_url(__FILE__));
 
 define('FLUID_FONT_FORGE_DB_VERSION', '1.0');
 define('FLUID_FONT_FORGE_MIN_WP_VERSION', '5.0');
-define('FLUID_FONT_FORGE_MIN_PHP_VERSION', '7.4');
+define('FLUID_FONT_FORGE_MIN_PHP_VERSION', '8.2');
 
 /* ==========================================================================
    WORDPRESS OPTIONS STORAGE CONSTANTS
@@ -110,9 +110,9 @@ define('FLUID_FONT_FORGE_OPTION_TAILWIND_SIZES', 'fluid_font_forge_tailwind_size
  *
  * Default Settings Include:
  * - Viewport sizes (375px to 1620px)
- * - Base font sizes (16px to 20px)
+ * - Base font sizes (12px to 20px)
  * - Type scale ratios (1.125 to 1.333)
- * - Autosave functionality enabled
+ * - Autosave off
  * - Default unit type (pixels)
  *
  * @return void

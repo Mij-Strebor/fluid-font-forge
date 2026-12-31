@@ -63,7 +63,7 @@ Paste the result into your stylesheet.
 
 ## 7. Save Your Work
 
-- Click **Save** to persist your settings for your next visit, or turn on **Autosave** to save automatically every 30 seconds while you work. Tailwind table edits are the exception: they aren't stored yet, so copy that output before you leave the page.
+- Click **Save** to persist your settings for your next visit, or turn on **Autosave** to save automatically every 30 seconds while you work.
 - For a portable backup, or to keep a separate file per client, use **Export Settings** (downloads a JSON file) and **Import Settings** (JSON only — non-Fluid Font Forge JSON files are rejected). If you fill in **Project / Customer** in the Settings panel, that name is baked into the export filename and into the header comment of every CSS output.
 
 ## Example Output

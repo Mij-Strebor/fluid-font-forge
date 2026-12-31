@@ -11,6 +11,10 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+// Import stores the ratios as numbers (1.2), but the option values have three decimals.
+$fluid_font_forge_min_scale = number_format((float) $settings['minScale'], 3, '.', '');
+$fluid_font_forge_max_scale = number_format((float) $settings['maxScale'], 3, '.', '');
 ?>
 
 <!-- Column 1: Settings Panel -->
@@ -45,8 +49,8 @@ if (!defined('ABSPATH')) {
                 <label class="component-label" for="min-root-size">Min Viewport Font Size (px)</label>
                 <input type="number" id="min-root-size" value="<?php echo esc_attr($settings['minRootSize'] ?? \JimRForge\FluidFontForge\FluidFontForge::DEFAULT_MIN_ROOT_SIZE); ?>"
                     class="component-input" style="width: 100%;"
-                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_ROOT_SIZE_RANGE[0]); ?>"
-                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_ROOT_SIZE_RANGE[1]); ?>"
+                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_ROOT_MIN); ?>"
+                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_ROOT_MAX); ?>"
                     step="1"
                     aria-label="Minimum root font size in pixels - base font size at minimum viewport width"
                     data-tooltip="Base font size at minimum viewport width">
@@ -55,8 +59,8 @@ if (!defined('ABSPATH')) {
                 <label class="component-label" for="min-viewport">Min Viewport Width (px)</label>
                 <input type="number" id="min-viewport" value="<?php echo esc_attr($settings['minViewport']); ?>"
                     class="component-input" style="width: 100%;"
-                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::VIEWPORT_RANGE[0]); ?>"
-                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::VIEWPORT_RANGE[1]); ?>"
+                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_VIEWPORT_MIN); ?>"
+                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_VIEWPORT_MAX); ?>"
                     step="1"
                     aria-label="Minimum viewport width in pixels - screen width where minimum font size applies"
                     data-tooltip="Screen width where minimum font size applies">
@@ -69,8 +73,8 @@ if (!defined('ABSPATH')) {
                 <label class="component-label" for="max-root-size">Max Viewport Font Size (px)</label>
                 <input type="number" id="max-root-size" value="<?php echo esc_attr($settings['maxRootSize'] ?? \JimRForge\FluidFontForge\FluidFontForge::DEFAULT_MAX_ROOT_SIZE); ?>"
                     class="component-input" style="width: 100%;"
-                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_ROOT_SIZE_RANGE[0]); ?>"
-                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MIN_ROOT_SIZE_RANGE[1]); ?>"
+                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MAX_ROOT_MIN); ?>"
+                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MAX_ROOT_MAX); ?>"
                     step="1"
                     aria-label="Maximum root font size in pixels - base font size at maximum viewport width"
                     data-tooltip="Base font size at maximum viewport width">
@@ -79,8 +83,8 @@ if (!defined('ABSPATH')) {
                 <label class="component-label" for="max-viewport">Max Viewport Width (px)</label>
                 <input type="number" id="max-viewport" value="<?php echo esc_attr($settings['maxViewport']); ?>"
                     class="component-input" style="width: 100%;"
-                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::VIEWPORT_RANGE[0]); ?>"
-                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::VIEWPORT_RANGE[1]); ?>"
+                    min="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MAX_VIEWPORT_MIN); ?>"
+                    max="<?php echo esc_attr(\JimRForge\FluidFontForge\FluidFontForge::MAX_VIEWPORT_MAX); ?>"
                     step="1"
                     aria-label="Maximum viewport width in pixels - screen width where maximum font size applies"
                     data-tooltip="Screen width where maximum font size applies">
@@ -95,11 +99,11 @@ if (!defined('ABSPATH')) {
                 <select id="min-scale" class="component-select" style="width: 100%;"
                     aria-label="Minimum scale ratio for typography on smaller screens - controls size differences between font levels"
                     data-tooltip="Typography scale ratio for smaller screens - how much size difference between font levels">
-                    <option value="1.067" <?php selected($settings['minScale'], '1.067'); ?>>1.067 Minor Second</option>
-                    <option value="1.125" <?php selected($settings['minScale'], '1.125'); ?>>1.125 Major Second</option>
-                    <option value="1.200" <?php selected($settings['minScale'], '1.200'); ?>>1.200 Minor Third</option>
-                    <option value="1.250" <?php selected($settings['minScale'], '1.250'); ?>>1.250 Major Third</option>
-                    <option value="1.333" <?php selected($settings['minScale'], '1.333'); ?>>1.333 Perfect Fourth</option>
+                    <option value="1.067" <?php selected($fluid_font_forge_min_scale, '1.067'); ?>>1.067 Minor Second</option>
+                    <option value="1.125" <?php selected($fluid_font_forge_min_scale, '1.125'); ?>>1.125 Major Second</option>
+                    <option value="1.200" <?php selected($fluid_font_forge_min_scale, '1.200'); ?>>1.200 Minor Third</option>
+                    <option value="1.250" <?php selected($fluid_font_forge_min_scale, '1.250'); ?>>1.250 Major Third</option>
+                    <option value="1.333" <?php selected($fluid_font_forge_min_scale, '1.333'); ?>>1.333 Perfect Fourth</option>
                 </select>
             </div>
         </div>
@@ -111,11 +115,11 @@ if (!defined('ABSPATH')) {
                 <select id="max-scale" class="component-select" style="width: 100%;"
                     aria-label="Maximum scale ratio for typography on larger screens - controls how dramatic size differences are on big screens"
                     data-tooltip="Typography scale ratio for larger screens - how dramatic the size differences should be on big screens">
-                    <option value="1.067" <?php selected($settings['maxScale'], '1.067'); ?>>1.067 Minor Second</option>
-                    <option value="1.125" <?php selected($settings['maxScale'], '1.125'); ?>>1.125 Major Second</option>
-                    <option value="1.200" <?php selected($settings['maxScale'], '1.200'); ?>>1.200 Minor Third</option>
-                    <option value="1.250" <?php selected($settings['maxScale'], '1.250'); ?>>1.250 Major Third</option>
-                    <option value="1.333" <?php selected($settings['maxScale'], '1.333'); ?>>1.333 Perfect Fourth</option>
+                    <option value="1.067" <?php selected($fluid_font_forge_max_scale, '1.067'); ?>>1.067 Minor Second</option>
+                    <option value="1.125" <?php selected($fluid_font_forge_max_scale, '1.125'); ?>>1.125 Major Second</option>
+                    <option value="1.200" <?php selected($fluid_font_forge_max_scale, '1.200'); ?>>1.200 Minor Third</option>
+                    <option value="1.250" <?php selected($fluid_font_forge_max_scale, '1.250'); ?>>1.250 Major Third</option>
+                    <option value="1.333" <?php selected($fluid_font_forge_max_scale, '1.333'); ?>>1.333 Perfect Fourth</option>
                 </select>
             </div>
         </div>

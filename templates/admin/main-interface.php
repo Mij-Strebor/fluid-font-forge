@@ -5,7 +5,7 @@
  *
  * @package FluidFontForge
  * @since 4.2.0
- * @version 5.1.0 - Updated UI with Forge header
+ * @version 5.4.2
  */
 
 // Prevent direct access
